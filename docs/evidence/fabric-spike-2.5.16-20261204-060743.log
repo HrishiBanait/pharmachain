@@ -1,0 +1,15 @@
+== Environment ==
+Fri Dec  4 06:07:43 UTC 2026
+Linux LAPTOP-V4IH5J4G 6.6.87.2-microsoft-standard-WSL2 #1 SMP PREEMPT_DYNAMIC Thu Jun  5 18:30:46 UTC 2025 x86_64 x86_64 x86_64 GNU/Linux
+12
+               total        used        free      shared  buff/cache   available
+Mem:           9.7Gi       518Mi       9.2Gi       3.5Mi       175Mi       9.2Gi
+Swap:          4.0Gi          0B       4.0Gi
+
+The command 'docker' could not be found in this WSL 2 distro.
+We recommend to activate the WSL integration in Docker Desktop settings.
+
+For details about using Docker Desktop with WSL 2, visit:
+
+https://docs.docker.com/go/wsl2/
+

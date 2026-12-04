@@ -1,0 +1,733 @@
+== Environment ==
+Fri Dec  4 06:12:49 UTC 2026
+Linux LAPTOP-V4IH5J4G 6.6.87.2-microsoft-standard-WSL2 #1 SMP PREEMPT_DYNAMIC Thu Jun  5 18:30:46 UTC 2025 x86_64 x86_64 x86_64 GNU/Linux
+12
+               total        used        free      shared  buff/cache   available
+Mem:           9.7Gi       787Mi       8.8Gi       5.3Mi       370Mi       8.9Gi
+Swap:          4.0Gi          0B       4.0Gi
+Docker version 28.5.1, build e180ab8
+Docker Compose version v2.40.2-desktop.1
+
+Pull Hyperledger Fabric docker images
+
+FABRIC_IMAGES: peer orderer ccenv baseos
+===> Pulling fabric Images
+====>  ghcr.io/hyperledger/fabric-peer:2.5.16
+2.5.16: Pulling from hyperledger/fabric-peer
+Digest: sha256:58979b65744b5e7f775d5c65af3831d9beb344d8294c6aa82cbae59e7f7760d6
+Status: Image is up to date for ghcr.io/hyperledger/fabric-peer:2.5.16
+ghcr.io/hyperledger/fabric-peer:2.5.16
+====>  ghcr.io/hyperledger/fabric-orderer:2.5.16
+2.5.16: Pulling from hyperledger/fabric-orderer
+Digest: sha256:1d918fc7e1e05b28a9a2f91a61f6435d058f156ef97b5005271de66fbf1370f1
+Status: Image is up to date for ghcr.io/hyperledger/fabric-orderer:2.5.16
+ghcr.io/hyperledger/fabric-orderer:2.5.16
+====>  ghcr.io/hyperledger/fabric-ccenv:2.5.16
+2.5.16: Pulling from hyperledger/fabric-ccenv
+Digest: sha256:807493f095f65140ad4cd4543a824c9021a848c8c7aace9bec512e8545e870f1
+Status: Image is up to date for ghcr.io/hyperledger/fabric-ccenv:2.5.16
+ghcr.io/hyperledger/fabric-ccenv:2.5.16
+====>  ghcr.io/hyperledger/fabric-baseos:2.5.16
+2.5.16: Pulling from hyperledger/fabric-baseos
+Digest: sha256:109b4a15b28235db0dcf6ecaa7ffd41dbeeecee6551b231d8178dcf574a9157b
+Status: Image is up to date for ghcr.io/hyperledger/fabric-baseos:2.5.16
+ghcr.io/hyperledger/fabric-baseos:2.5.16
+===> Pulling fabric ca Image
+====>  ghcr.io/hyperledger/fabric-ca:1.5.17
+1.5.17: Pulling from hyperledger/fabric-ca
+Digest: sha256:453a0a727e82c4960b797e379adc231e853ee23ae7526db53afef77b5074117e
+Status: Image is up to date for ghcr.io/hyperledger/fabric-ca:1.5.17
+ghcr.io/hyperledger/fabric-ca:1.5.17
+===> List out hyperledger images
+ghcr.io/hyperledger/fabric-peer      2.5.16    58979b65744b   5 months ago    232MB
+hyperledger/fabric-peer              2.5       58979b65744b   5 months ago    232MB
+hyperledger/fabric-peer              2.5.16    58979b65744b   5 months ago    232MB
+hyperledger/fabric-peer              latest    58979b65744b   5 months ago    232MB
+hyperledger/fabric-orderer           2.5       1d918fc7e1e0   5 months ago    182MB
+hyperledger/fabric-orderer           2.5.16    1d918fc7e1e0   5 months ago    182MB
+hyperledger/fabric-orderer           latest    1d918fc7e1e0   5 months ago    182MB
+ghcr.io/hyperledger/fabric-orderer   2.5.16    1d918fc7e1e0   5 months ago    182MB
+hyperledger/fabric-ccenv             2.5       807493f095f6   5 months ago    1.01GB
+hyperledger/fabric-ccenv             2.5.16    807493f095f6   5 months ago    1.01GB
+hyperledger/fabric-ccenv             latest    807493f095f6   5 months ago    1.01GB
+ghcr.io/hyperledger/fabric-ccenv     2.5.16    807493f095f6   5 months ago    1.01GB
+hyperledger/fabric-baseos            2.5       109b4a15b282   5 months ago    257MB
+hyperledger/fabric-baseos            2.5.16    109b4a15b282   5 months ago    257MB
+hyperledger/fabric-baseos            latest    109b4a15b282   5 months ago    257MB
+ghcr.io/hyperledger/fabric-baseos    2.5.16    109b4a15b282   5 months ago    257MB
+hyperledger/fabric-ca                1.5       453a0a727e82   10 months ago   381MB
+hyperledger/fabric-ca                1.5.17    453a0a727e82   10 months ago   381MB
+hyperledger/fabric-ca                latest    453a0a727e82   10 months ago   381MB
+ghcr.io/hyperledger/fabric-ca        1.5.17    453a0a727e82   10 months ago   381MB
+== Versions ==
+peer:
+ Version: v2.5.16
+ Commit SHA: f871cf9
+ Go version: go1.26.4
+ OS/Arch: linux/amd64
+ Chaincode:
+  Base Docker Label: org.hyperledger.fabric
+  Docker Namespace: hyperledger
+
+ghcr.io/hyperledger/fabric-peer      2.5.16    58979b65744b   5 months ago    232MB
+hyperledger/fabric-peer              2.5       58979b65744b   5 months ago    232MB
+hyperledger/fabric-peer              2.5.16    58979b65744b   5 months ago    232MB
+hyperledger/fabric-peer              latest    58979b65744b   5 months ago    232MB
+hyperledger/fabric-orderer           2.5       1d918fc7e1e0   5 months ago    182MB
+hyperledger/fabric-orderer           2.5.16    1d918fc7e1e0   5 months ago    182MB
+hyperledger/fabric-orderer           latest    1d918fc7e1e0   5 months ago    182MB
+ghcr.io/hyperledger/fabric-orderer   2.5.16    1d918fc7e1e0   5 months ago    182MB
+ghcr.io/hyperledger/fabric-ccenv     2.5.16    807493f095f6   5 months ago    1.01GB
+hyperledger/fabric-ccenv             2.5       807493f095f6   5 months ago    1.01GB
+hyperledger/fabric-ccenv             2.5.16    807493f095f6   5 months ago    1.01GB
+hyperledger/fabric-ccenv             latest    807493f095f6   5 months ago    1.01GB
+hyperledger/fabric-baseos            2.5       109b4a15b282   5 months ago    257MB
+hyperledger/fabric-baseos            2.5.16    109b4a15b282   5 months ago    257MB
+hyperledger/fabric-baseos            latest    109b4a15b282   5 months ago    257MB
+ghcr.io/hyperledger/fabric-baseos    2.5.16    109b4a15b282   5 months ago    257MB
+hyperledger/fabric-ca                1.5       453a0a727e82   10 months ago   381MB
+hyperledger/fabric-ca                1.5.17    453a0a727e82   10 months ago   381MB
+hyperledger/fabric-ca                latest    453a0a727e82   10 months ago   381MB
+ghcr.io/hyperledger/fabric-ca        1.5.17    453a0a727e82   10 months ago   381MB
+[0;34mUsing docker and docker-compose[0m
+[0;34mStopping network[0m
+Error response from daemon: get docker_orderer.example.com: no such volume
+Error response from daemon: get docker_peer0.org1.example.com: no such volume
+Error response from daemon: get docker_peer0.org2.example.com: no such volume
+[0;34mRemoving remaining containers[0m
+[0;34mRemoving generated chaincode docker images[0m
+[0;34mUsing docker and docker-compose[0m
+[0;34mCreating channel 'mychannel'.[0m
+[0;34mIf network is not up, starting nodes with CLI timeout of '5' tries and CLI delay of '3' seconds and using database 'leveldb with crypto from 'Certificate Authorities'[0m
+[0;34mBringing up network[0m
+[0;34mLOCAL_VERSION=v2.5.16[0m
+[0;34mDOCKER_IMAGE_VERSION=v2.5.16[0m
+[0;34mCA_LOCAL_VERSION=v1.5.17[0m
+[0;34mCA_DOCKER_IMAGE_VERSION=v1.5.17[0m
+[0;34mGenerating certificates using Fabric CA[0m
+ Network fabric_test  Creating
+ Network fabric_test  Created
+ Container ca_orderer  Creating
+ Container ca_org2  Creating
+ Container ca_org1  Creating
+ Container ca_orderer  Created
+ Container ca_org1  Created
+ Container ca_org2  Created
+ Container ca_orderer  Starting
+ Container ca_org2  Starting
+ Container ca_org1  Starting
+ Container ca_org2  Started
+ Container ca_org1  Started
+ Container ca_orderer  Started
++ fabric-ca-client getcainfo -u https://admin:adminpw@localhost:7054 --caname ca-org1 --tls.certfiles /home/hrishi/pharmachain-spike/fabric-samples/test-network/organizations/fabric-ca/org1/ca-cert.pem
+2026/12/04 06:13:05 [INFO] Configuration file location: /home/hrishi/pharmachain-spike/fabric-samples/test-network/organizations/peerOrganizations/org1.example.com/fabric-ca-client-config.yaml
+2026/12/04 06:13:05 [INFO] TLS Enabled
+2026/12/04 06:13:05 [INFO] Stored root CA certificate at /home/hrishi/pharmachain-spike/fabric-samples/test-network/organizations/peerOrganizations/org1.example.com/msp/cacerts/localhost-7054-ca-org1.pem
+2026/12/04 06:13:05 [INFO] Stored Issuer public key at /home/hrishi/pharmachain-spike/fabric-samples/test-network/organizations/peerOrganizations/org1.example.com/msp/IssuerPublicKey
+2026/12/04 06:13:05 [INFO] Stored Issuer revocation public key at /home/hrishi/pharmachain-spike/fabric-samples/test-network/organizations/peerOrganizations/org1.example.com/msp/IssuerRevocationPublicKey
++ res=0
+[0;34mCreating Org1 Identities[0m
+[0;34mEnrolling the CA admin[0m
++ fabric-ca-client enroll -u https://admin:adminpw@localhost:7054 --caname ca-org1 --tls.certfiles /home/hrishi/pharmachain-spike/fabric-samples/test-network/organizations/fabric-ca/org1/ca-cert.pem
+2026/12/04 06:13:05 [INFO] Created a default configuration file at /home/hrishi/pharmachain-spike/fabric-samples/test-network/organizations/peerOrganizations/org1.example.com/fabric-ca-client-config.yaml
+2026/12/04 06:13:05 [INFO] TLS Enabled
+2026/12/04 06:13:05 [INFO] generating key: &{A:ecdsa S:256}
+2026/12/04 06:13:05 [INFO] encoded CSR
+2026/12/04 06:13:05 [INFO] Stored client certificate at /home/hrishi/pharmachain-spike/fabric-samples/test-network/organizations/peerOrganizations/org1.example.com/msp/signcerts/cert.pem
+2026/12/04 06:13:05 [INFO] Stored root CA certificate at /home/hrishi/pharmachain-spike/fabric-samples/test-network/organizations/peerOrganizations/org1.example.com/msp/cacerts/localhost-7054-ca-org1.pem
+2026/12/04 06:13:05 [INFO] Stored Issuer public key at /home/hrishi/pharmachain-spike/fabric-samples/test-network/organizations/peerOrganizations/org1.example.com/msp/IssuerPublicKey
+2026/12/04 06:13:05 [INFO] Stored Issuer revocation public key at /home/hrishi/pharmachain-spike/fabric-samples/test-network/organizations/peerOrganizations/org1.example.com/msp/IssuerRevocationPublicKey
+[0;34mRegistering peer0[0m
++ fabric-ca-client register --caname ca-org1 --id.name peer0 --id.secret peer0pw --id.type peer --tls.certfiles /home/hrishi/pharmachain-spike/fabric-samples/test-network/organizations/fabric-ca/org1/ca-cert.pem
+2026/12/04 06:13:05 [INFO] Configuration file location: /home/hrishi/pharmachain-spike/fabric-samples/test-network/organizations/peerOrganizations/org1.example.com/fabric-ca-client-config.yaml
+2026/12/04 06:13:05 [INFO] TLS Enabled
+2026/12/04 06:13:05 [INFO] TLS Enabled
+Password: peer0pw
+[0;34mRegistering user[0m
++ fabric-ca-client register --caname ca-org1 --id.name user1 --id.secret user1pw --id.type client --tls.certfiles /home/hrishi/pharmachain-spike/fabric-samples/test-network/organizations/fabric-ca/org1/ca-cert.pem
+2026/12/04 06:13:05 [INFO] Configuration file location: /home/hrishi/pharmachain-spike/fabric-samples/test-network/organizations/peerOrganizations/org1.example.com/fabric-ca-client-config.yaml
+2026/12/04 06:13:05 [INFO] TLS Enabled
+2026/12/04 06:13:05 [INFO] TLS Enabled
+Password: user1pw
+[0;34mRegistering the org admin[0m
++ fabric-ca-client register --caname ca-org1 --id.name org1admin --id.secret org1adminpw --id.type admin --tls.certfiles /home/hrishi/pharmachain-spike/fabric-samples/test-network/organizations/fabric-ca/org1/ca-cert.pem
+2026/12/04 06:13:05 [INFO] Configuration file location: /home/hrishi/pharmachain-spike/fabric-samples/test-network/organizations/peerOrganizations/org1.example.com/fabric-ca-client-config.yaml
+2026/12/04 06:13:05 [INFO] TLS Enabled
+2026/12/04 06:13:05 [INFO] TLS Enabled
+Password: org1adminpw
+[0;34mGenerating the peer0 msp[0m
++ fabric-ca-client enroll -u https://peer0:peer0pw@localhost:7054 --caname ca-org1 -M /home/hrishi/pharmachain-spike/fabric-samples/test-network/organizations/peerOrganizations/org1.example.com/peers/peer0.org1.example.com/msp --tls.certfiles /home/hrishi/pharmachain-spike/fabric-samples/test-network/organizations/fabric-ca/org1/ca-cert.pem
+2026/12/04 06:13:05 [INFO] TLS Enabled
+2026/12/04 06:13:05 [INFO] generating key: &{A:ecdsa S:256}
+2026/12/04 06:13:05 [INFO] encoded CSR
+2026/12/04 06:13:05 [INFO] Stored client certificate at /home/hrishi/pharmachain-spike/fabric-samples/test-network/organizations/peerOrganizations/org1.example.com/peers/peer0.org1.example.com/msp/signcerts/cert.pem
+2026/12/04 06:13:05 [INFO] Stored root CA certificate at /home/hrishi/pharmachain-spike/fabric-samples/test-network/organizations/peerOrganizations/org1.example.com/peers/peer0.org1.example.com/msp/cacerts/localhost-7054-ca-org1.pem
+2026/12/04 06:13:05 [INFO] Stored Issuer public key at /home/hrishi/pharmachain-spike/fabric-samples/test-network/organizations/peerOrganizations/org1.example.com/peers/peer0.org1.example.com/msp/IssuerPublicKey
+2026/12/04 06:13:05 [INFO] Stored Issuer revocation public key at /home/hrishi/pharmachain-spike/fabric-samples/test-network/organizations/peerOrganizations/org1.example.com/peers/peer0.org1.example.com/msp/IssuerRevocationPublicKey
+[0;34mGenerating the peer0-tls certificates, use --csr.hosts to specify Subject Alternative Names[0m
++ fabric-ca-client enroll -u https://peer0:peer0pw@localhost:7054 --caname ca-org1 -M /home/hrishi/pharmachain-spike/fabric-samples/test-network/organizations/peerOrganizations/org1.example.com/peers/peer0.org1.example.com/tls --enrollment.profile tls --csr.hosts peer0.org1.example.com --csr.hosts localhost --tls.certfiles /home/hrishi/pharmachain-spike/fabric-samples/test-network/organizations/fabric-ca/org1/ca-cert.pem
+2026/12/04 06:13:05 [INFO] TLS Enabled
+2026/12/04 06:13:05 [INFO] generating key: &{A:ecdsa S:256}
+2026/12/04 06:13:05 [INFO] encoded CSR
+2026/12/04 06:13:06 [INFO] Stored client certificate at /home/hrishi/pharmachain-spike/fabric-samples/test-network/organizations/peerOrganizations/org1.example.com/peers/peer0.org1.example.com/tls/signcerts/cert.pem
+2026/12/04 06:13:06 [INFO] Stored TLS root CA certificate at /home/hrishi/pharmachain-spike/fabric-samples/test-network/organizations/peerOrganizations/org1.example.com/peers/peer0.org1.example.com/tls/tlscacerts/tls-localhost-7054-ca-org1.pem
+2026/12/04 06:13:06 [INFO] Stored Issuer public key at /home/hrishi/pharmachain-spike/fabric-samples/test-network/organizations/peerOrganizations/org1.example.com/peers/peer0.org1.example.com/tls/IssuerPublicKey
+2026/12/04 06:13:06 [INFO] Stored Issuer revocation public key at /home/hrishi/pharmachain-spike/fabric-samples/test-network/organizations/peerOrganizations/org1.example.com/peers/peer0.org1.example.com/tls/IssuerRevocationPublicKey
+[0;34mGenerating the user msp[0m
++ fabric-ca-client enroll -u https://user1:user1pw@localhost:7054 --caname ca-org1 -M /home/hrishi/pharmachain-spike/fabric-samples/test-network/organizations/peerOrganizations/org1.example.com/users/User1@org1.example.com/msp --tls.certfiles /home/hrishi/pharmachain-spike/fabric-samples/test-network/organizations/fabric-ca/org1/ca-cert.pem
+2026/12/04 06:13:06 [INFO] TLS Enabled
+2026/12/04 06:13:06 [INFO] generating key: &{A:ecdsa S:256}
+2026/12/04 06:13:06 [INFO] encoded CSR
+2026/12/04 06:13:06 [INFO] Stored client certificate at /home/hrishi/pharmachain-spike/fabric-samples/test-network/organizations/peerOrganizations/org1.example.com/users/User1@org1.example.com/msp/signcerts/cert.pem
+2026/12/04 06:13:06 [INFO] Stored root CA certificate at /home/hrishi/pharmachain-spike/fabric-samples/test-network/organizations/peerOrganizations/org1.example.com/users/User1@org1.example.com/msp/cacerts/localhost-7054-ca-org1.pem
+2026/12/04 06:13:06 [INFO] Stored Issuer public key at /home/hrishi/pharmachain-spike/fabric-samples/test-network/organizations/peerOrganizations/org1.example.com/users/User1@org1.example.com/msp/IssuerPublicKey
+2026/12/04 06:13:06 [INFO] Stored Issuer revocation public key at /home/hrishi/pharmachain-spike/fabric-samples/test-network/organizations/peerOrganizations/org1.example.com/users/User1@org1.example.com/msp/IssuerRevocationPublicKey
+[0;34mGenerating the org admin msp[0m
++ fabric-ca-client enroll -u https://org1admin:org1adminpw@localhost:7054 --caname ca-org1 -M /home/hrishi/pharmachain-spike/fabric-samples/test-network/organizations/peerOrganizations/org1.example.com/users/Admin@org1.example.com/msp --tls.certfiles /home/hrishi/pharmachain-spike/fabric-samples/test-network/organizations/fabric-ca/org1/ca-cert.pem
+2026/12/04 06:13:06 [INFO] TLS Enabled
+2026/12/04 06:13:06 [INFO] generating key: &{A:ecdsa S:256}
+2026/12/04 06:13:06 [INFO] encoded CSR
+2026/12/04 06:13:06 [INFO] Stored client certificate at /home/hrishi/pharmachain-spike/fabric-samples/test-network/organizations/peerOrganizations/org1.example.com/users/Admin@org1.example.com/msp/signcerts/cert.pem
+2026/12/04 06:13:06 [INFO] Stored root CA certificate at /home/hrishi/pharmachain-spike/fabric-samples/test-network/organizations/peerOrganizations/org1.example.com/users/Admin@org1.example.com/msp/cacerts/localhost-7054-ca-org1.pem
+2026/12/04 06:13:06 [INFO] Stored Issuer public key at /home/hrishi/pharmachain-spike/fabric-samples/test-network/organizations/peerOrganizations/org1.example.com/users/Admin@org1.example.com/msp/IssuerPublicKey
+2026/12/04 06:13:06 [INFO] Stored Issuer revocation public key at /home/hrishi/pharmachain-spike/fabric-samples/test-network/organizations/peerOrganizations/org1.example.com/users/Admin@org1.example.com/msp/IssuerRevocationPublicKey
+[0;34mCreating Org2 Identities[0m
+[0;34mEnrolling the CA admin[0m
++ fabric-ca-client enroll -u https://admin:adminpw@localhost:8054 --caname ca-org2 --tls.certfiles /home/hrishi/pharmachain-spike/fabric-samples/test-network/organizations/fabric-ca/org2/ca-cert.pem
+2026/12/04 06:13:06 [INFO] Created a default configuration file at /home/hrishi/pharmachain-spike/fabric-samples/test-network/organizations/peerOrganizations/org2.example.com/fabric-ca-client-config.yaml
+2026/12/04 06:13:06 [INFO] TLS Enabled
+2026/12/04 06:13:06 [INFO] generating key: &{A:ecdsa S:256}
+2026/12/04 06:13:06 [INFO] encoded CSR
+2026/12/04 06:13:06 [INFO] Stored client certificate at /home/hrishi/pharmachain-spike/fabric-samples/test-network/organizations/peerOrganizations/org2.example.com/msp/signcerts/cert.pem
+2026/12/04 06:13:06 [INFO] Stored root CA certificate at /home/hrishi/pharmachain-spike/fabric-samples/test-network/organizations/peerOrganizations/org2.example.com/msp/cacerts/localhost-8054-ca-org2.pem
+2026/12/04 06:13:06 [INFO] Stored Issuer public key at /home/hrishi/pharmachain-spike/fabric-samples/test-network/organizations/peerOrganizations/org2.example.com/msp/IssuerPublicKey
+2026/12/04 06:13:06 [INFO] Stored Issuer revocation public key at /home/hrishi/pharmachain-spike/fabric-samples/test-network/organizations/peerOrganizations/org2.example.com/msp/IssuerRevocationPublicKey
+[0;34mRegistering peer0[0m
++ fabric-ca-client register --caname ca-org2 --id.name peer0 --id.secret peer0pw --id.type peer --tls.certfiles /home/hrishi/pharmachain-spike/fabric-samples/test-network/organizations/fabric-ca/org2/ca-cert.pem
+2026/12/04 06:13:06 [INFO] Configuration file location: /home/hrishi/pharmachain-spike/fabric-samples/test-network/organizations/peerOrganizations/org2.example.com/fabric-ca-client-config.yaml
+2026/12/04 06:13:06 [INFO] TLS Enabled
+2026/12/04 06:13:06 [INFO] TLS Enabled
+Password: peer0pw
+[0;34mRegistering user[0m
++ fabric-ca-client register --caname ca-org2 --id.name user1 --id.secret user1pw --id.type client --tls.certfiles /home/hrishi/pharmachain-spike/fabric-samples/test-network/organizations/fabric-ca/org2/ca-cert.pem
+2026/12/04 06:13:06 [INFO] Configuration file location: /home/hrishi/pharmachain-spike/fabric-samples/test-network/organizations/peerOrganizations/org2.example.com/fabric-ca-client-config.yaml
+2026/12/04 06:13:06 [INFO] TLS Enabled
+2026/12/04 06:13:06 [INFO] TLS Enabled
+Password: user1pw
+[0;34mRegistering the org admin[0m
++ fabric-ca-client register --caname ca-org2 --id.name org2admin --id.secret org2adminpw --id.type admin --tls.certfiles /home/hrishi/pharmachain-spike/fabric-samples/test-network/organizations/fabric-ca/org2/ca-cert.pem
+2026/12/04 06:13:06 [INFO] Configuration file location: /home/hrishi/pharmachain-spike/fabric-samples/test-network/organizations/peerOrganizations/org2.example.com/fabric-ca-client-config.yaml
+2026/12/04 06:13:06 [INFO] TLS Enabled
+2026/12/04 06:13:06 [INFO] TLS Enabled
+Password: org2adminpw
+[0;34mGenerating the peer0 msp[0m
++ fabric-ca-client enroll -u https://peer0:peer0pw@localhost:8054 --caname ca-org2 -M /home/hrishi/pharmachain-spike/fabric-samples/test-network/organizations/peerOrganizations/org2.example.com/peers/peer0.org2.example.com/msp --tls.certfiles /home/hrishi/pharmachain-spike/fabric-samples/test-network/organizations/fabric-ca/org2/ca-cert.pem
+2026/12/04 06:13:06 [INFO] TLS Enabled
+2026/12/04 06:13:06 [INFO] generating key: &{A:ecdsa S:256}
+2026/12/04 06:13:06 [INFO] encoded CSR
+2026/12/04 06:13:06 [INFO] Stored client certificate at /home/hrishi/pharmachain-spike/fabric-samples/test-network/organizations/peerOrganizations/org2.example.com/peers/peer0.org2.example.com/msp/signcerts/cert.pem
+2026/12/04 06:13:06 [INFO] Stored root CA certificate at /home/hrishi/pharmachain-spike/fabric-samples/test-network/organizations/peerOrganizations/org2.example.com/peers/peer0.org2.example.com/msp/cacerts/localhost-8054-ca-org2.pem
+2026/12/04 06:13:06 [INFO] Stored Issuer public key at /home/hrishi/pharmachain-spike/fabric-samples/test-network/organizations/peerOrganizations/org2.example.com/peers/peer0.org2.example.com/msp/IssuerPublicKey
+2026/12/04 06:13:06 [INFO] Stored Issuer revocation public key at /home/hrishi/pharmachain-spike/fabric-samples/test-network/organizations/peerOrganizations/org2.example.com/peers/peer0.org2.example.com/msp/IssuerRevocationPublicKey
+[0;34mGenerating the peer0-tls certificates, use --csr.hosts to specify Subject Alternative Names[0m
++ fabric-ca-client enroll -u https://peer0:peer0pw@localhost:8054 --caname ca-org2 -M /home/hrishi/pharmachain-spike/fabric-samples/test-network/organizations/peerOrganizations/org2.example.com/peers/peer0.org2.example.com/tls --enrollment.profile tls --csr.hosts peer0.org2.example.com --csr.hosts localhost --tls.certfiles /home/hrishi/pharmachain-spike/fabric-samples/test-network/organizations/fabric-ca/org2/ca-cert.pem
+2026/12/04 06:13:06 [INFO] TLS Enabled
+2026/12/04 06:13:06 [INFO] generating key: &{A:ecdsa S:256}
+2026/12/04 06:13:06 [INFO] encoded CSR
+2026/12/04 06:13:06 [INFO] Stored client certificate at /home/hrishi/pharmachain-spike/fabric-samples/test-network/organizations/peerOrganizations/org2.example.com/peers/peer0.org2.example.com/tls/signcerts/cert.pem
+2026/12/04 06:13:06 [INFO] Stored TLS root CA certificate at /home/hrishi/pharmachain-spike/fabric-samples/test-network/organizations/peerOrganizations/org2.example.com/peers/peer0.org2.example.com/tls/tlscacerts/tls-localhost-8054-ca-org2.pem
+2026/12/04 06:13:06 [INFO] Stored Issuer public key at /home/hrishi/pharmachain-spike/fabric-samples/test-network/organizations/peerOrganizations/org2.example.com/peers/peer0.org2.example.com/tls/IssuerPublicKey
+2026/12/04 06:13:06 [INFO] Stored Issuer revocation public key at /home/hrishi/pharmachain-spike/fabric-samples/test-network/organizations/peerOrganizations/org2.example.com/peers/peer0.org2.example.com/tls/IssuerRevocationPublicKey
+[0;34mGenerating the user msp[0m
++ fabric-ca-client enroll -u https://user1:user1pw@localhost:8054 --caname ca-org2 -M /home/hrishi/pharmachain-spike/fabric-samples/test-network/organizations/peerOrganizations/org2.example.com/users/User1@org2.example.com/msp --tls.certfiles /home/hrishi/pharmachain-spike/fabric-samples/test-network/organizations/fabric-ca/org2/ca-cert.pem
+2026/12/04 06:13:06 [INFO] TLS Enabled
+2026/12/04 06:13:06 [INFO] generating key: &{A:ecdsa S:256}
+2026/12/04 06:13:06 [INFO] encoded CSR
+2026/12/04 06:13:06 [INFO] Stored client certificate at /home/hrishi/pharmachain-spike/fabric-samples/test-network/organizations/peerOrganizations/org2.example.com/users/User1@org2.example.com/msp/signcerts/cert.pem
+2026/12/04 06:13:06 [INFO] Stored root CA certificate at /home/hrishi/pharmachain-spike/fabric-samples/test-network/organizations/peerOrganizations/org2.example.com/users/User1@org2.example.com/msp/cacerts/localhost-8054-ca-org2.pem
+2026/12/04 06:13:06 [INFO] Stored Issuer public key at /home/hrishi/pharmachain-spike/fabric-samples/test-network/organizations/peerOrganizations/org2.example.com/users/User1@org2.example.com/msp/IssuerPublicKey
+2026/12/04 06:13:06 [INFO] Stored Issuer revocation public key at /home/hrishi/pharmachain-spike/fabric-samples/test-network/organizations/peerOrganizations/org2.example.com/users/User1@org2.example.com/msp/IssuerRevocationPublicKey
+[0;34mGenerating the org admin msp[0m
++ fabric-ca-client enroll -u https://org2admin:org2adminpw@localhost:8054 --caname ca-org2 -M /home/hrishi/pharmachain-spike/fabric-samples/test-network/organizations/peerOrganizations/org2.example.com/users/Admin@org2.example.com/msp --tls.certfiles /home/hrishi/pharmachain-spike/fabric-samples/test-network/organizations/fabric-ca/org2/ca-cert.pem
+2026/12/04 06:13:06 [INFO] TLS Enabled
+2026/12/04 06:13:06 [INFO] generating key: &{A:ecdsa S:256}
+2026/12/04 06:13:06 [INFO] encoded CSR
+2026/12/04 06:13:06 [INFO] Stored client certificate at /home/hrishi/pharmachain-spike/fabric-samples/test-network/organizations/peerOrganizations/org2.example.com/users/Admin@org2.example.com/msp/signcerts/cert.pem
+2026/12/04 06:13:06 [INFO] Stored root CA certificate at /home/hrishi/pharmachain-spike/fabric-samples/test-network/organizations/peerOrganizations/org2.example.com/users/Admin@org2.example.com/msp/cacerts/localhost-8054-ca-org2.pem
+2026/12/04 06:13:06 [INFO] Stored Issuer public key at /home/hrishi/pharmachain-spike/fabric-samples/test-network/organizations/peerOrganizations/org2.example.com/users/Admin@org2.example.com/msp/IssuerPublicKey
+2026/12/04 06:13:06 [INFO] Stored Issuer revocation public key at /home/hrishi/pharmachain-spike/fabric-samples/test-network/organizations/peerOrganizations/org2.example.com/users/Admin@org2.example.com/msp/IssuerRevocationPublicKey
+[0;34mCreating Orderer Org Identities[0m
+[0;34mEnrolling the CA admin[0m
++ fabric-ca-client enroll -u https://admin:adminpw@localhost:9054 --caname ca-orderer --tls.certfiles /home/hrishi/pharmachain-spike/fabric-samples/test-network/organizations/fabric-ca/ordererOrg/ca-cert.pem
+2026/12/04 06:13:06 [INFO] Created a default configuration file at /home/hrishi/pharmachain-spike/fabric-samples/test-network/organizations/ordererOrganizations/example.com/fabric-ca-client-config.yaml
+2026/12/04 06:13:06 [INFO] TLS Enabled
+2026/12/04 06:13:06 [INFO] generating key: &{A:ecdsa S:256}
+2026/12/04 06:13:06 [INFO] encoded CSR
+2026/12/04 06:13:07 [INFO] Stored client certificate at /home/hrishi/pharmachain-spike/fabric-samples/test-network/organizations/ordererOrganizations/example.com/msp/signcerts/cert.pem
+2026/12/04 06:13:07 [INFO] Stored root CA certificate at /home/hrishi/pharmachain-spike/fabric-samples/test-network/organizations/ordererOrganizations/example.com/msp/cacerts/localhost-9054-ca-orderer.pem
+2026/12/04 06:13:07 [INFO] Stored Issuer public key at /home/hrishi/pharmachain-spike/fabric-samples/test-network/organizations/ordererOrganizations/example.com/msp/IssuerPublicKey
+2026/12/04 06:13:07 [INFO] Stored Issuer revocation public key at /home/hrishi/pharmachain-spike/fabric-samples/test-network/organizations/ordererOrganizations/example.com/msp/IssuerRevocationPublicKey
+[0;34mRegistering orderer[0m
++ fabric-ca-client register --caname ca-orderer --id.name orderer --id.secret ordererpw --id.type orderer --tls.certfiles /home/hrishi/pharmachain-spike/fabric-samples/test-network/organizations/fabric-ca/ordererOrg/ca-cert.pem
+2026/12/04 06:13:07 [INFO] Configuration file location: /home/hrishi/pharmachain-spike/fabric-samples/test-network/organizations/ordererOrganizations/example.com/fabric-ca-client-config.yaml
+2026/12/04 06:13:07 [INFO] TLS Enabled
+2026/12/04 06:13:07 [INFO] TLS Enabled
+Password: ordererpw
+[0;34mGenerating the orderer MSP[0m
++ fabric-ca-client enroll -u https://orderer:ordererpw@localhost:9054 --caname ca-orderer -M /home/hrishi/pharmachain-spike/fabric-samples/test-network/organizations/ordererOrganizations/example.com/orderers/orderer.example.com/msp --tls.certfiles /home/hrishi/pharmachain-spike/fabric-samples/test-network/organizations/fabric-ca/ordererOrg/ca-cert.pem
+2026/12/04 06:13:07 [INFO] TLS Enabled
+2026/12/04 06:13:07 [INFO] generating key: &{A:ecdsa S:256}
+2026/12/04 06:13:07 [INFO] encoded CSR
+2026/12/04 06:13:07 [INFO] Stored client certificate at /home/hrishi/pharmachain-spike/fabric-samples/test-network/organizations/ordererOrganizations/example.com/orderers/orderer.example.com/msp/signcerts/cert.pem
+2026/12/04 06:13:07 [INFO] Stored root CA certificate at /home/hrishi/pharmachain-spike/fabric-samples/test-network/organizations/ordererOrganizations/example.com/orderers/orderer.example.com/msp/cacerts/localhost-9054-ca-orderer.pem
+2026/12/04 06:13:07 [INFO] Stored Issuer public key at /home/hrishi/pharmachain-spike/fabric-samples/test-network/organizations/ordererOrganizations/example.com/orderers/orderer.example.com/msp/IssuerPublicKey
+2026/12/04 06:13:07 [INFO] Stored Issuer revocation public key at /home/hrishi/pharmachain-spike/fabric-samples/test-network/organizations/ordererOrganizations/example.com/orderers/orderer.example.com/msp/IssuerRevocationPublicKey
+[0;34mGenerating the orderer TLS certificates, use --csr.hosts to specify Subject Alternative Names[0m
++ fabric-ca-client enroll -u https://orderer:ordererpw@localhost:9054 --caname ca-orderer -M /home/hrishi/pharmachain-spike/fabric-samples/test-network/organizations/ordererOrganizations/example.com/orderers/orderer.example.com/tls --enrollment.profile tls --csr.hosts orderer.example.com --csr.hosts localhost --tls.certfiles /home/hrishi/pharmachain-spike/fabric-samples/test-network/organizations/fabric-ca/ordererOrg/ca-cert.pem
+2026/12/04 06:13:07 [INFO] TLS Enabled
+2026/12/04 06:13:07 [INFO] generating key: &{A:ecdsa S:256}
+2026/12/04 06:13:07 [INFO] encoded CSR
+2026/12/04 06:13:07 [INFO] Stored client certificate at /home/hrishi/pharmachain-spike/fabric-samples/test-network/organizations/ordererOrganizations/example.com/orderers/orderer.example.com/tls/signcerts/cert.pem
+2026/12/04 06:13:07 [INFO] Stored TLS root CA certificate at /home/hrishi/pharmachain-spike/fabric-samples/test-network/organizations/ordererOrganizations/example.com/orderers/orderer.example.com/tls/tlscacerts/tls-localhost-9054-ca-orderer.pem
+2026/12/04 06:13:07 [INFO] Stored Issuer public key at /home/hrishi/pharmachain-spike/fabric-samples/test-network/organizations/ordererOrganizations/example.com/orderers/orderer.example.com/tls/IssuerPublicKey
+2026/12/04 06:13:07 [INFO] Stored Issuer revocation public key at /home/hrishi/pharmachain-spike/fabric-samples/test-network/organizations/ordererOrganizations/example.com/orderers/orderer.example.com/tls/IssuerRevocationPublicKey
+[0;34mRegistering orderer2[0m
++ fabric-ca-client register --caname ca-orderer --id.name orderer2 --id.secret orderer2pw --id.type orderer --tls.certfiles /home/hrishi/pharmachain-spike/fabric-samples/test-network/organizations/fabric-ca/ordererOrg/ca-cert.pem
+2026/12/04 06:13:07 [INFO] Configuration file location: /home/hrishi/pharmachain-spike/fabric-samples/test-network/organizations/ordererOrganizations/example.com/fabric-ca-client-config.yaml
+2026/12/04 06:13:07 [INFO] TLS Enabled
+2026/12/04 06:13:07 [INFO] TLS Enabled
+Password: orderer2pw
+[0;34mGenerating the orderer2 MSP[0m
++ fabric-ca-client enroll -u https://orderer2:orderer2pw@localhost:9054 --caname ca-orderer -M /home/hrishi/pharmachain-spike/fabric-samples/test-network/organizations/ordererOrganizations/example.com/orderers/orderer2.example.com/msp --tls.certfiles /home/hrishi/pharmachain-spike/fabric-samples/test-network/organizations/fabric-ca/ordererOrg/ca-cert.pem
+2026/12/04 06:13:07 [INFO] TLS Enabled
+2026/12/04 06:13:07 [INFO] generating key: &{A:ecdsa S:256}
+2026/12/04 06:13:07 [INFO] encoded CSR
+2026/12/04 06:13:07 [INFO] Stored client certificate at /home/hrishi/pharmachain-spike/fabric-samples/test-network/organizations/ordererOrganizations/example.com/orderers/orderer2.example.com/msp/signcerts/cert.pem
+2026/12/04 06:13:07 [INFO] Stored root CA certificate at /home/hrishi/pharmachain-spike/fabric-samples/test-network/organizations/ordererOrganizations/example.com/orderers/orderer2.example.com/msp/cacerts/localhost-9054-ca-orderer.pem
+2026/12/04 06:13:07 [INFO] Stored Issuer public key at /home/hrishi/pharmachain-spike/fabric-samples/test-network/organizations/ordererOrganizations/example.com/orderers/orderer2.example.com/msp/IssuerPublicKey
+2026/12/04 06:13:07 [INFO] Stored Issuer revocation public key at /home/hrishi/pharmachain-spike/fabric-samples/test-network/organizations/ordererOrganizations/example.com/orderers/orderer2.example.com/msp/IssuerRevocationPublicKey
+[0;34mGenerating the orderer2 TLS certificates, use --csr.hosts to specify Subject Alternative Names[0m
++ fabric-ca-client enroll -u https://orderer2:orderer2pw@localhost:9054 --caname ca-orderer -M /home/hrishi/pharmachain-spike/fabric-samples/test-network/organizations/ordererOrganizations/example.com/orderers/orderer2.example.com/tls --enrollment.profile tls --csr.hosts orderer2.example.com --csr.hosts localhost --tls.certfiles /home/hrishi/pharmachain-spike/fabric-samples/test-network/organizations/fabric-ca/ordererOrg/ca-cert.pem
+2026/12/04 06:13:07 [INFO] TLS Enabled
+2026/12/04 06:13:07 [INFO] generating key: &{A:ecdsa S:256}
+2026/12/04 06:13:07 [INFO] encoded CSR
+2026/12/04 06:13:07 [INFO] Stored client certificate at /home/hrishi/pharmachain-spike/fabric-samples/test-network/organizations/ordererOrganizations/example.com/orderers/orderer2.example.com/tls/signcerts/cert.pem
+2026/12/04 06:13:07 [INFO] Stored TLS root CA certificate at /home/hrishi/pharmachain-spike/fabric-samples/test-network/organizations/ordererOrganizations/example.com/orderers/orderer2.example.com/tls/tlscacerts/tls-localhost-9054-ca-orderer.pem
+2026/12/04 06:13:07 [INFO] Stored Issuer public key at /home/hrishi/pharmachain-spike/fabric-samples/test-network/organizations/ordererOrganizations/example.com/orderers/orderer2.example.com/tls/IssuerPublicKey
+2026/12/04 06:13:07 [INFO] Stored Issuer revocation public key at /home/hrishi/pharmachain-spike/fabric-samples/test-network/organizations/ordererOrganizations/example.com/orderers/orderer2.example.com/tls/IssuerRevocationPublicKey
+[0;34mRegistering orderer3[0m
++ fabric-ca-client register --caname ca-orderer --id.name orderer3 --id.secret orderer3pw --id.type orderer --tls.certfiles /home/hrishi/pharmachain-spike/fabric-samples/test-network/organizations/fabric-ca/ordererOrg/ca-cert.pem
+2026/12/04 06:13:07 [INFO] Configuration file location: /home/hrishi/pharmachain-spike/fabric-samples/test-network/organizations/ordererOrganizations/example.com/fabric-ca-client-config.yaml
+2026/12/04 06:13:07 [INFO] TLS Enabled
+2026/12/04 06:13:07 [INFO] TLS Enabled
+Password: orderer3pw
+[0;34mGenerating the orderer3 MSP[0m
++ fabric-ca-client enroll -u https://orderer3:orderer3pw@localhost:9054 --caname ca-orderer -M /home/hrishi/pharmachain-spike/fabric-samples/test-network/organizations/ordererOrganizations/example.com/orderers/orderer3.example.com/msp --tls.certfiles /home/hrishi/pharmachain-spike/fabric-samples/test-network/organizations/fabric-ca/ordererOrg/ca-cert.pem
+2026/12/04 06:13:07 [INFO] TLS Enabled
+2026/12/04 06:13:07 [INFO] generating key: &{A:ecdsa S:256}
+2026/12/04 06:13:07 [INFO] encoded CSR
+2026/12/04 06:13:07 [INFO] Stored client certificate at /home/hrishi/pharmachain-spike/fabric-samples/test-network/organizations/ordererOrganizations/example.com/orderers/orderer3.example.com/msp/signcerts/cert.pem
+2026/12/04 06:13:07 [INFO] Stored root CA certificate at /home/hrishi/pharmachain-spike/fabric-samples/test-network/organizations/ordererOrganizations/example.com/orderers/orderer3.example.com/msp/cacerts/localhost-9054-ca-orderer.pem
+2026/12/04 06:13:07 [INFO] Stored Issuer public key at /home/hrishi/pharmachain-spike/fabric-samples/test-network/organizations/ordererOrganizations/example.com/orderers/orderer3.example.com/msp/IssuerPublicKey
+2026/12/04 06:13:07 [INFO] Stored Issuer revocation public key at /home/hrishi/pharmachain-spike/fabric-samples/test-network/organizations/ordererOrganizations/example.com/orderers/orderer3.example.com/msp/IssuerRevocationPublicKey
+[0;34mGenerating the orderer3 TLS certificates, use --csr.hosts to specify Subject Alternative Names[0m
++ fabric-ca-client enroll -u https://orderer3:orderer3pw@localhost:9054 --caname ca-orderer -M /home/hrishi/pharmachain-spike/fabric-samples/test-network/organizations/ordererOrganizations/example.com/orderers/orderer3.example.com/tls --enrollment.profile tls --csr.hosts orderer3.example.com --csr.hosts localhost --tls.certfiles /home/hrishi/pharmachain-spike/fabric-samples/test-network/organizations/fabric-ca/ordererOrg/ca-cert.pem
+2026/12/04 06:13:07 [INFO] TLS Enabled
+2026/12/04 06:13:07 [INFO] generating key: &{A:ecdsa S:256}
+2026/12/04 06:13:07 [INFO] encoded CSR
+2026/12/04 06:13:07 [INFO] Stored client certificate at /home/hrishi/pharmachain-spike/fabric-samples/test-network/organizations/ordererOrganizations/example.com/orderers/orderer3.example.com/tls/signcerts/cert.pem
+2026/12/04 06:13:07 [INFO] Stored TLS root CA certificate at /home/hrishi/pharmachain-spike/fabric-samples/test-network/organizations/ordererOrganizations/example.com/orderers/orderer3.example.com/tls/tlscacerts/tls-localhost-9054-ca-orderer.pem
+2026/12/04 06:13:07 [INFO] Stored Issuer public key at /home/hrishi/pharmachain-spike/fabric-samples/test-network/organizations/ordererOrganizations/example.com/orderers/orderer3.example.com/tls/IssuerPublicKey
+2026/12/04 06:13:07 [INFO] Stored Issuer revocation public key at /home/hrishi/pharmachain-spike/fabric-samples/test-network/organizations/ordererOrganizations/example.com/orderers/orderer3.example.com/tls/IssuerRevocationPublicKey
+[0;34mRegistering orderer4[0m
++ fabric-ca-client register --caname ca-orderer --id.name orderer4 --id.secret orderer4pw --id.type orderer --tls.certfiles /home/hrishi/pharmachain-spike/fabric-samples/test-network/organizations/fabric-ca/ordererOrg/ca-cert.pem
+2026/12/04 06:13:07 [INFO] Configuration file location: /home/hrishi/pharmachain-spike/fabric-samples/test-network/organizations/ordererOrganizations/example.com/fabric-ca-client-config.yaml
+2026/12/04 06:13:07 [INFO] TLS Enabled
+2026/12/04 06:13:07 [INFO] TLS Enabled
+Password: orderer4pw
+[0;34mGenerating the orderer4 MSP[0m
++ fabric-ca-client enroll -u https://orderer4:orderer4pw@localhost:9054 --caname ca-orderer -M /home/hrishi/pharmachain-spike/fabric-samples/test-network/organizations/ordererOrganizations/example.com/orderers/orderer4.example.com/msp --tls.certfiles /home/hrishi/pharmachain-spike/fabric-samples/test-network/organizations/fabric-ca/ordererOrg/ca-cert.pem
+2026/12/04 06:13:07 [INFO] TLS Enabled
+2026/12/04 06:13:07 [INFO] generating key: &{A:ecdsa S:256}
+2026/12/04 06:13:07 [INFO] encoded CSR
+2026/12/04 06:13:08 [INFO] Stored client certificate at /home/hrishi/pharmachain-spike/fabric-samples/test-network/organizations/ordererOrganizations/example.com/orderers/orderer4.example.com/msp/signcerts/cert.pem
+2026/12/04 06:13:08 [INFO] Stored root CA certificate at /home/hrishi/pharmachain-spike/fabric-samples/test-network/organizations/ordererOrganizations/example.com/orderers/orderer4.example.com/msp/cacerts/localhost-9054-ca-orderer.pem
+2026/12/04 06:13:08 [INFO] Stored Issuer public key at /home/hrishi/pharmachain-spike/fabric-samples/test-network/organizations/ordererOrganizations/example.com/orderers/orderer4.example.com/msp/IssuerPublicKey
+2026/12/04 06:13:08 [INFO] Stored Issuer revocation public key at /home/hrishi/pharmachain-spike/fabric-samples/test-network/organizations/ordererOrganizations/example.com/orderers/orderer4.example.com/msp/IssuerRevocationPublicKey
+[0;34mGenerating the orderer4 TLS certificates, use --csr.hosts to specify Subject Alternative Names[0m
++ fabric-ca-client enroll -u https://orderer4:orderer4pw@localhost:9054 --caname ca-orderer -M /home/hrishi/pharmachain-spike/fabric-samples/test-network/organizations/ordererOrganizations/example.com/orderers/orderer4.example.com/tls --enrollment.profile tls --csr.hosts orderer4.example.com --csr.hosts localhost --tls.certfiles /home/hrishi/pharmachain-spike/fabric-samples/test-network/organizations/fabric-ca/ordererOrg/ca-cert.pem
+2026/12/04 06:13:08 [INFO] TLS Enabled
+2026/12/04 06:13:08 [INFO] generating key: &{A:ecdsa S:256}
+2026/12/04 06:13:08 [INFO] encoded CSR
+2026/12/04 06:13:08 [INFO] Stored client certificate at /home/hrishi/pharmachain-spike/fabric-samples/test-network/organizations/ordererOrganizations/example.com/orderers/orderer4.example.com/tls/signcerts/cert.pem
+2026/12/04 06:13:08 [INFO] Stored TLS root CA certificate at /home/hrishi/pharmachain-spike/fabric-samples/test-network/organizations/ordererOrganizations/example.com/orderers/orderer4.example.com/tls/tlscacerts/tls-localhost-9054-ca-orderer.pem
+2026/12/04 06:13:08 [INFO] Stored Issuer public key at /home/hrishi/pharmachain-spike/fabric-samples/test-network/organizations/ordererOrganizations/example.com/orderers/orderer4.example.com/tls/IssuerPublicKey
+2026/12/04 06:13:08 [INFO] Stored Issuer revocation public key at /home/hrishi/pharmachain-spike/fabric-samples/test-network/organizations/ordererOrganizations/example.com/orderers/orderer4.example.com/tls/IssuerRevocationPublicKey
+[0;34mRegistering the orderer admin[0m
++ fabric-ca-client register --caname ca-orderer --id.name ordererAdmin --id.secret ordererAdminpw --id.type admin --tls.certfiles /home/hrishi/pharmachain-spike/fabric-samples/test-network/organizations/fabric-ca/ordererOrg/ca-cert.pem
+2026/12/04 06:13:08 [INFO] Configuration file location: /home/hrishi/pharmachain-spike/fabric-samples/test-network/organizations/ordererOrganizations/example.com/fabric-ca-client-config.yaml
+2026/12/04 06:13:08 [INFO] TLS Enabled
+2026/12/04 06:13:08 [INFO] TLS Enabled
+Password: ordererAdminpw
+[0;34mGenerating the admin msp[0m
++ fabric-ca-client enroll -u https://ordererAdmin:ordererAdminpw@localhost:9054 --caname ca-orderer -M /home/hrishi/pharmachain-spike/fabric-samples/test-network/organizations/ordererOrganizations/example.com/users/Admin@example.com/msp --tls.certfiles /home/hrishi/pharmachain-spike/fabric-samples/test-network/organizations/fabric-ca/ordererOrg/ca-cert.pem
+2026/12/04 06:13:08 [INFO] TLS Enabled
+2026/12/04 06:13:08 [INFO] generating key: &{A:ecdsa S:256}
+2026/12/04 06:13:08 [INFO] encoded CSR
+2026/12/04 06:13:08 [INFO] Stored client certificate at /home/hrishi/pharmachain-spike/fabric-samples/test-network/organizations/ordererOrganizations/example.com/users/Admin@example.com/msp/signcerts/cert.pem
+2026/12/04 06:13:08 [INFO] Stored root CA certificate at /home/hrishi/pharmachain-spike/fabric-samples/test-network/organizations/ordererOrganizations/example.com/users/Admin@example.com/msp/cacerts/localhost-9054-ca-orderer.pem
+2026/12/04 06:13:08 [INFO] Stored Issuer public key at /home/hrishi/pharmachain-spike/fabric-samples/test-network/organizations/ordererOrganizations/example.com/users/Admin@example.com/msp/IssuerPublicKey
+2026/12/04 06:13:08 [INFO] Stored Issuer revocation public key at /home/hrishi/pharmachain-spike/fabric-samples/test-network/organizations/ordererOrganizations/example.com/users/Admin@example.com/msp/IssuerRevocationPublicKey
+[0;34mGenerating CCP files for Org1 and Org2[0m
+ Volume compose_peer0.org2.example.com  Creating
+ Volume compose_peer0.org2.example.com  Created
+ Volume compose_orderer.example.com  Creating
+ Volume compose_orderer.example.com  Created
+ Volume compose_peer0.org1.example.com  Creating
+ Volume compose_peer0.org1.example.com  Created
+time="2026-12-04T06:13:08Z" level=warning msg="Found orphan containers ([ca_org1 ca_org2 ca_orderer]) for this project. If you removed or renamed this service in your compose file, you can run this command with the --remove-orphans flag to clean it up."
+ Container peer0.org2.example.com  Creating
+ Container peer0.org1.example.com  Creating
+ Container orderer.example.com  Creating
+ Container peer0.org1.example.com  Created
+ Container orderer.example.com  Created
+ Container peer0.org2.example.com  Created
+ Container peer0.org1.example.com  Starting
+ Container peer0.org2.example.com  Starting
+ Container orderer.example.com  Starting
+ Container peer0.org1.example.com  Started
+ Container peer0.org2.example.com  Started
+ Container orderer.example.com  Started
+CONTAINER ID   IMAGE                               COMMAND                  CREATED         STATUS                  PORTS                                                                                                                                   NAMES
+5e879f844b66   hyperledger/fabric-peer:latest      "peer node start"        1 second ago    Up Less than a second   0.0.0.0:9051->9051/tcp, [::]:9051->9051/tcp, 0.0.0.0:9445->9445/tcp, [::]:9445->9445/tcp                                                peer0.org2.example.com
+857a1fe7ef81   hyperledger/fabric-orderer:latest   "orderer"                1 second ago    Up Less than a second   0.0.0.0:7050->7050/tcp, [::]:7050->7050/tcp, 0.0.0.0:7053->7053/tcp, [::]:7053->7053/tcp, 0.0.0.0:9443->9443/tcp, [::]:9443->9443/tcp   orderer.example.com
+036f398e48a8   hyperledger/fabric-peer:latest      "peer node start"        1 second ago    Up Less than a second   0.0.0.0:7051->7051/tcp, [::]:7051->7051/tcp, 0.0.0.0:9444->9444/tcp, [::]:9444->9444/tcp                                                peer0.org1.example.com
+f45683f07850   hyperledger/fabric-ca:latest        "sh -c 'fabric-ca-se…"   7 seconds ago   Up 5 seconds            0.0.0.0:7054->7054/tcp, [::]:7054->7054/tcp, 0.0.0.0:17054->17054/tcp, [::]:17054->17054/tcp                                            ca_org1
+6bc4df6c24f4   hyperledger/fabric-ca:latest        "sh -c 'fabric-ca-se…"   7 seconds ago   Up 5 seconds            0.0.0.0:8054->8054/tcp, [::]:8054->8054/tcp, 0.0.0.0:18054->18054/tcp, [::]:18054->18054/tcp                                            ca_org2
+d574c75a7571   hyperledger/fabric-ca:latest        "sh -c 'fabric-ca-se…"   7 seconds ago   Up 5 seconds            0.0.0.0:9054->9054/tcp, [::]:9054->9054/tcp, 0.0.0.0:19054->19054/tcp, [::]:19054->19054/tcp                                            ca_orderer
+dc1a723cfd12   032025e8c9de                        "/bin/sh -c '#(nop) …"   13 hours ago    Created                                                                                                                                                         loving_maxwell
+3afad73eb269   53a872d7cb0c                        "/bin/sh -c '#(nop) …"   13 hours ago    Created                                                                                                                                                         epic_liskov
+04978fc438dc   1339a368ea03                        "/bin/sh -c '#(nop) …"   13 hours ago    Created                                                                                                                                                         bold_gould
+5c71f6b1ec93   ee79d40be270                        "/bin/sh -c '#(nop) …"   13 hours ago    Created                                                                                                                                                         awesome_nash
+[0;34mUsing docker and docker-compose[0m
+[0;34mGenerating channel genesis block 'mychannel.block'[0m
+[0;34mUsing organization 1[0m
+/home/hrishi/pharmachain-spike/fabric-samples/test-network/../bin/configtxgen
++ '[' 0 -eq 1 ']'
++ configtxgen -profile ChannelUsingRaft -outputBlock ./channel-artifacts/mychannel.block -channelID mychannel
+[34m2026-12-04 06:13:09.215 UTC 0001 INFO[0m [common.tools.configtxgen] [34;1mmain[0m -> Loading configuration
+[34m2026-12-04 06:13:09.220 UTC 0002 INFO[0m [common.tools.configtxgen.localconfig] [34;1mcompleteInitialization[0m -> orderer type: etcdraft
+[34m2026-12-04 06:13:09.220 UTC 0003 INFO[0m [common.tools.configtxgen.localconfig] [34;1mcompleteInitialization[0m -> Orderer.EtcdRaft.Options unset, setting to tick_interval:"500ms" election_tick:10 heartbeat_tick:1 max_inflight_blocks:5 snapshot_interval_size:16777216 
+[34m2026-12-04 06:13:09.220 UTC 0004 INFO[0m [common.tools.configtxgen.localconfig] [34;1mLoad[0m -> Loaded configuration: /home/hrishi/pharmachain-spike/fabric-samples/test-network/configtx/configtx.yaml
+[34m2026-12-04 06:13:09.222 UTC 0005 INFO[0m [common.tools.configtxgen] [34;1mdoOutputBlock[0m -> Generating genesis block
+[34m2026-12-04 06:13:09.222 UTC 0006 INFO[0m [common.tools.configtxgen] [34;1mdoOutputBlock[0m -> Creating application channel genesis block
+[34m2026-12-04 06:13:09.222 UTC 0007 INFO[0m [common.tools.configtxgen] [34;1mdoOutputBlock[0m -> Writing genesis block
++ res=0
+[0;34mCreating channel mychannel[0m
+[0;34mAdding orderers[0m
++ . scripts/orderer.sh mychannel
++ '[' 0 -eq 1 ']'
++ res=0
+Status: 201
+{
+	"name": "mychannel",
+	"url": "/participation/v1/channels/mychannel",
+	"consensusRelation": "consenter",
+	"status": "active",
+	"height": 1
+}
+
+[0;32mChannel 'mychannel' created[0m
+[0;34mJoining org1 peer to the channel...[0m
+[0;34mUsing organization 1[0m
++ peer channel join -b ./channel-artifacts/mychannel.block
++ res=0
+[34m2026-12-04 06:13:15.356 UTC 0001 INFO[0m [channelCmd] [34;1mInitCmdFactory[0m -> Endorser and orderer connections initialized
+[34m2026-12-04 06:13:15.386 UTC 0002 INFO[0m [channelCmd] [34;1mexecuteJoin[0m -> Successfully submitted proposal to join channel
+[0;34mJoining org2 peer to the channel...[0m
+[0;34mUsing organization 2[0m
++ peer channel join -b ./channel-artifacts/mychannel.block
++ res=0
+[34m2026-12-04 06:13:18.430 UTC 0001 INFO[0m [channelCmd] [34;1mInitCmdFactory[0m -> Endorser and orderer connections initialized
+[34m2026-12-04 06:13:18.458 UTC 0002 INFO[0m [channelCmd] [34;1mexecuteJoin[0m -> Successfully submitted proposal to join channel
+[0;34mSetting anchor peer for org1...[0m
+[0;34mUsing organization 1[0m
+[0;34mFetching channel config for channel mychannel[0m
+[0;34mUsing organization 1[0m
+[0;34mFetching the most recent configuration block for the channel[0m
+++ peer channel fetch config /home/hrishi/pharmachain-spike/fabric-samples/test-network/channel-artifacts/config_block.pb -o localhost:7050 --ordererTLSHostnameOverride orderer.example.com -c mychannel --tls --cafile /home/hrishi/pharmachain-spike/fabric-samples/test-network/organizations/ordererOrganizations/example.com/tlsca/tlsca.example.com-cert.pem
+[34m2026-12-04 06:13:18.499 UTC 0001 INFO[0m [channelCmd] [34;1mInitCmdFactory[0m -> Endorser and orderer connections initialized
+[34m2026-12-04 06:13:18.501 UTC 0002 INFO[0m [cli.common] [34;1mreadBlock[0m -> Received block: 0
+[34m2026-12-04 06:13:18.501 UTC 0003 INFO[0m [channelCmd] [34;1mfetch[0m -> Retrieving last config block: 0
+[34m2026-12-04 06:13:18.502 UTC 0004 INFO[0m [cli.common] [34;1mreadBlock[0m -> Received block: 0
+[0;34mDecoding config block to JSON and isolating config to /home/hrishi/pharmachain-spike/fabric-samples/test-network/channel-artifacts/Org1MSPconfig.json[0m
+++ configtxlator proto_decode --input /home/hrishi/pharmachain-spike/fabric-samples/test-network/channel-artifacts/config_block.pb --type common.Block --output /home/hrishi/pharmachain-spike/fabric-samples/test-network/channel-artifacts/config_block.json
+++ jq '.data.data[0].payload.data.config' /home/hrishi/pharmachain-spike/fabric-samples/test-network/channel-artifacts/config_block.json
+++ res=0
+[0;34mGenerating anchor peer update transaction for Org1 on channel mychannel[0m
+++ jq '.channel_group.groups.Application.groups.Org1MSP.values += {"AnchorPeers":{"mod_policy": "Admins","value":{"anchor_peers": [{"host": "peer0.org1.example.com","port": 7051}]},"version": "0"}}' /home/hrishi/pharmachain-spike/fabric-samples/test-network/channel-artifacts/Org1MSPconfig.json
+++ res=0
+++ configtxlator proto_encode --input /home/hrishi/pharmachain-spike/fabric-samples/test-network/channel-artifacts/Org1MSPconfig.json --type common.Config --output /home/hrishi/pharmachain-spike/fabric-samples/test-network/channel-artifacts/original_config.pb
+++ configtxlator proto_encode --input /home/hrishi/pharmachain-spike/fabric-samples/test-network/channel-artifacts/Org1MSPmodified_config.json --type common.Config --output /home/hrishi/pharmachain-spike/fabric-samples/test-network/channel-artifacts/modified_config.pb
+++ configtxlator compute_update --channel_id mychannel --original /home/hrishi/pharmachain-spike/fabric-samples/test-network/channel-artifacts/original_config.pb --updated /home/hrishi/pharmachain-spike/fabric-samples/test-network/channel-artifacts/modified_config.pb --output /home/hrishi/pharmachain-spike/fabric-samples/test-network/channel-artifacts/config_update.pb
+++ configtxlator proto_decode --input /home/hrishi/pharmachain-spike/fabric-samples/test-network/channel-artifacts/config_update.pb --type common.ConfigUpdate --output /home/hrishi/pharmachain-spike/fabric-samples/test-network/channel-artifacts/config_update.json
+++ jq .
++++ cat /home/hrishi/pharmachain-spike/fabric-samples/test-network/channel-artifacts/config_update.json
+++ echo '{"payload":{"header":{"channel_header":{"channel_id":"mychannel", "type":2}},"data":{"config_update":{' '"channel_id":' '"mychannel",' '"isolated_data":' '{},' '"read_set":' '{' '"groups":' '{' '"Application":' '{' '"groups":' '{' '"Org1MSP":' '{' '"groups":' '{},' '"mod_policy":' '"",' '"policies":' '{' '"Admins":' '{' '"mod_policy":' '"",' '"policy":' null, '"version":' '"0"' '},' '"Endorsement":' '{' '"mod_policy":' '"",' '"policy":' null, '"version":' '"0"' '},' '"Readers":' '{' '"mod_policy":' '"",' '"policy":' null, '"version":' '"0"' '},' '"Writers":' '{' '"mod_policy":' '"",' '"policy":' null, '"version":' '"0"' '}' '},' '"values":' '{' '"MSP":' '{' '"mod_policy":' '"",' '"value":' null, '"version":' '"0"' '}' '},' '"version":' '"0"' '}' '},' '"mod_policy":' '"",' '"policies":' '{},' '"values":' '{},' '"version":' '"0"' '}' '},' '"mod_policy":' '"",' '"policies":' '{},' '"values":' '{},' '"version":' '"0"' '},' '"write_set":' '{' '"groups":' '{' '"Application":' '{' '"groups":' '{' '"Org1MSP":' '{' '"groups":' '{},' '"mod_policy":' '"Admins",' '"policies":' '{' '"Admins":' '{' '"mod_policy":' '"",' '"policy":' null, '"version":' '"0"' '},' '"Endorsement":' '{' '"mod_policy":' '"",' '"policy":' null, '"version":' '"0"' '},' '"Readers":' '{' '"mod_policy":' '"",' '"policy":' null, '"version":' '"0"' '},' '"Writers":' '{' '"mod_policy":' '"",' '"policy":' null, '"version":' '"0"' '}' '},' '"values":' '{' '"AnchorPeers":' '{' '"mod_policy":' '"Admins",' '"value":' '{' '"anchor_peers":' '[' '{' '"host":' '"peer0.org1.example.com",' '"port":' 7051 '}' ']' '},' '"version":' '"0"' '},' '"MSP":' '{' '"mod_policy":' '"",' '"value":' null, '"version":' '"0"' '}' '},' '"version":' '"1"' '}' '},' '"mod_policy":' '"",' '"policies":' '{},' '"values":' '{},' '"version":' '"0"' '}' '},' '"mod_policy":' '"",' '"policies":' '{},' '"values":' '{},' '"version":' '"0"' '}' '}}}}'
+++ configtxlator proto_encode --input /home/hrishi/pharmachain-spike/fabric-samples/test-network/channel-artifacts/config_update_in_envelope.json --type common.Envelope --output /home/hrishi/pharmachain-spike/fabric-samples/test-network/channel-artifacts/Org1MSPanchors.tx
+[34m2026-12-04 06:13:18.657 UTC 0001 INFO[0m [channelCmd] [34;1mInitCmdFactory[0m -> Endorser and orderer connections initialized
+[34m2026-12-04 06:13:18.665 UTC 0002 INFO[0m [channelCmd] [34;1mupdate[0m -> Successfully submitted channel update
+[0;32mAnchor peer set for org 'Org1MSP' on channel 'mychannel'[0m
+[0;34mSetting anchor peer for org2...[0m
+[0;34mUsing organization 2[0m
+[0;34mFetching channel config for channel mychannel[0m
+[0;34mUsing organization 2[0m
+[0;34mFetching the most recent configuration block for the channel[0m
+++ peer channel fetch config /home/hrishi/pharmachain-spike/fabric-samples/test-network/channel-artifacts/config_block.pb -o localhost:7050 --ordererTLSHostnameOverride orderer.example.com -c mychannel --tls --cafile /home/hrishi/pharmachain-spike/fabric-samples/test-network/organizations/ordererOrganizations/example.com/tlsca/tlsca.example.com-cert.pem
+[34m2026-12-04 06:13:18.710 UTC 0001 INFO[0m [channelCmd] [34;1mInitCmdFactory[0m -> Endorser and orderer connections initialized
+[34m2026-12-04 06:13:18.712 UTC 0002 INFO[0m [cli.common] [34;1mreadBlock[0m -> Received block: 1
+[34m2026-12-04 06:13:18.713 UTC 0003 INFO[0m [channelCmd] [34;1mfetch[0m -> Retrieving last config block: 1
+[34m2026-12-04 06:13:18.714 UTC 0004 INFO[0m [cli.common] [34;1mreadBlock[0m -> Received block: 1
+[0;34mDecoding config block to JSON and isolating config to /home/hrishi/pharmachain-spike/fabric-samples/test-network/channel-artifacts/Org2MSPconfig.json[0m
+++ configtxlator proto_decode --input /home/hrishi/pharmachain-spike/fabric-samples/test-network/channel-artifacts/config_block.pb --type common.Block --output /home/hrishi/pharmachain-spike/fabric-samples/test-network/channel-artifacts/config_block.json
+++ jq '.data.data[0].payload.data.config' /home/hrishi/pharmachain-spike/fabric-samples/test-network/channel-artifacts/config_block.json
+++ res=0
+[0;34mGenerating anchor peer update transaction for Org2 on channel mychannel[0m
+++ jq '.channel_group.groups.Application.groups.Org2MSP.values += {"AnchorPeers":{"mod_policy": "Admins","value":{"anchor_peers": [{"host": "peer0.org2.example.com","port": 9051}]},"version": "0"}}' /home/hrishi/pharmachain-spike/fabric-samples/test-network/channel-artifacts/Org2MSPconfig.json
+++ res=0
+++ configtxlator proto_encode --input /home/hrishi/pharmachain-spike/fabric-samples/test-network/channel-artifacts/Org2MSPconfig.json --type common.Config --output /home/hrishi/pharmachain-spike/fabric-samples/test-network/channel-artifacts/original_config.pb
+++ configtxlator proto_encode --input /home/hrishi/pharmachain-spike/fabric-samples/test-network/channel-artifacts/Org2MSPmodified_config.json --type common.Config --output /home/hrishi/pharmachain-spike/fabric-samples/test-network/channel-artifacts/modified_config.pb
+++ configtxlator compute_update --channel_id mychannel --original /home/hrishi/pharmachain-spike/fabric-samples/test-network/channel-artifacts/original_config.pb --updated /home/hrishi/pharmachain-spike/fabric-samples/test-network/channel-artifacts/modified_config.pb --output /home/hrishi/pharmachain-spike/fabric-samples/test-network/channel-artifacts/config_update.pb
+++ configtxlator proto_decode --input /home/hrishi/pharmachain-spike/fabric-samples/test-network/channel-artifacts/config_update.pb --type common.ConfigUpdate --output /home/hrishi/pharmachain-spike/fabric-samples/test-network/channel-artifacts/config_update.json
+++ jq .
++++ cat /home/hrishi/pharmachain-spike/fabric-samples/test-network/channel-artifacts/config_update.json
+++ echo '{"payload":{"header":{"channel_header":{"channel_id":"mychannel", "type":2}},"data":{"config_update":{' '"channel_id":' '"mychannel",' '"isolated_data":' '{},' '"read_set":' '{' '"groups":' '{' '"Application":' '{' '"groups":' '{' '"Org2MSP":' '{' '"groups":' '{},' '"mod_policy":' '"",' '"policies":' '{' '"Admins":' '{' '"mod_policy":' '"",' '"policy":' null, '"version":' '"0"' '},' '"Endorsement":' '{' '"mod_policy":' '"",' '"policy":' null, '"version":' '"0"' '},' '"Readers":' '{' '"mod_policy":' '"",' '"policy":' null, '"version":' '"0"' '},' '"Writers":' '{' '"mod_policy":' '"",' '"policy":' null, '"version":' '"0"' '}' '},' '"values":' '{' '"MSP":' '{' '"mod_policy":' '"",' '"value":' null, '"version":' '"0"' '}' '},' '"version":' '"0"' '}' '},' '"mod_policy":' '"",' '"policies":' '{},' '"values":' '{},' '"version":' '"0"' '}' '},' '"mod_policy":' '"",' '"policies":' '{},' '"values":' '{},' '"version":' '"0"' '},' '"write_set":' '{' '"groups":' '{' '"Application":' '{' '"groups":' '{' '"Org2MSP":' '{' '"groups":' '{},' '"mod_policy":' '"Admins",' '"policies":' '{' '"Admins":' '{' '"mod_policy":' '"",' '"policy":' null, '"version":' '"0"' '},' '"Endorsement":' '{' '"mod_policy":' '"",' '"policy":' null, '"version":' '"0"' '},' '"Readers":' '{' '"mod_policy":' '"",' '"policy":' null, '"version":' '"0"' '},' '"Writers":' '{' '"mod_policy":' '"",' '"policy":' null, '"version":' '"0"' '}' '},' '"values":' '{' '"AnchorPeers":' '{' '"mod_policy":' '"Admins",' '"value":' '{' '"anchor_peers":' '[' '{' '"host":' '"peer0.org2.example.com",' '"port":' 9051 '}' ']' '},' '"version":' '"0"' '},' '"MSP":' '{' '"mod_policy":' '"",' '"value":' null, '"version":' '"0"' '}' '},' '"version":' '"1"' '}' '},' '"mod_policy":' '"",' '"policies":' '{},' '"values":' '{},' '"version":' '"0"' '}' '},' '"mod_policy":' '"",' '"policies":' '{},' '"values":' '{},' '"version":' '"0"' '}' '}}}}'
+++ configtxlator proto_encode --input /home/hrishi/pharmachain-spike/fabric-samples/test-network/channel-artifacts/config_update_in_envelope.json --type common.Envelope --output /home/hrishi/pharmachain-spike/fabric-samples/test-network/channel-artifacts/Org2MSPanchors.tx
+[34m2026-12-04 06:13:18.833 UTC 0001 INFO[0m [channelCmd] [34;1mInitCmdFactory[0m -> Endorser and orderer connections initialized
+[34m2026-12-04 06:13:18.841 UTC 0002 INFO[0m [channelCmd] [34;1mupdate[0m -> Successfully submitted channel update
+[0;32mAnchor peer set for org 'Org2MSP' on channel 'mychannel'[0m
+[0;32mChannel 'mychannel' joined[0m
+[0;34mUsing docker and docker-compose[0m
+[0;34mdeploying chaincode on channel 'mychannel'[0m
+executing with the following
+- CHANNEL_NAME: [0;32mmychannel[0m
+- CC_NAME: [0;32mbasic[0m
+- CC_SRC_PATH: [0;32m../asset-transfer-basic/chaincode-go[0m
+- CC_SRC_LANGUAGE: [0;32mgo[0m
+- CC_VERSION: [0;32m1.0[0m
+- CC_SEQUENCE: [0;32mauto[0m
+- CC_END_POLICY: [0;32mNA[0m
+- CC_COLL_CONFIG: [0;32mNA[0m
+- CC_INIT_FCN: [0;32mNA[0m
+- DELAY: [0;32m3[0m
+- MAX_RETRY: [0;32m5[0m
+- VERBOSE: [0;32mfalse[0m
+executing with the following
+- CC_NAME: [0;32mbasic[0m
+- CC_SRC_PATH: [0;32m../asset-transfer-basic/chaincode-go[0m
+- CC_SRC_LANGUAGE: [0;32mgo[0m
+- CC_VERSION: [0;32m1.0[0m
+[0;34mVendoring Go dependencies at ../asset-transfer-basic/chaincode-go[0m
+~/pharmachain-spike/fabric-samples/asset-transfer-basic/chaincode-go ~/pharmachain-spike/fabric-samples/test-network
+~/pharmachain-spike/fabric-samples/test-network
+[0;32mFinished vendoring Go dependencies[0m
++ '[' false = true ']'
++ peer lifecycle chaincode package basic.tar.gz --path ../asset-transfer-basic/chaincode-go --lang golang --label basic_1.0
++ res=0
+[0;32mChaincode is packaged[0m
+[0;34mInstalling chaincode on peer0.org1...[0m
+[0;34mUsing organization 1[0m
++ peer lifecycle chaincode queryinstalled --output json
++ jq -r 'try (.installed_chaincodes[].package_id)'
++ grep '^basic_1.0:d0b27e1af09f3039dabac82678c64e8807311f9405008efb867ba8895dd643aa$'
++ test 1 -ne 0
++ peer lifecycle chaincode install basic.tar.gz
++ res=0
+[34m2026-12-04 06:13:35.205 UTC 0001 INFO[0m [cli.lifecycle.chaincode] [34;1msubmitInstallProposal[0m -> Installed remotely: response:<status:200 payload:"\nJbasic_1.0:d0b27e1af09f3039dabac82678c64e8807311f9405008efb867ba8895dd643aa\022\tbasic_1.0" > 
+[34m2026-12-04 06:13:35.205 UTC 0002 INFO[0m [cli.lifecycle.chaincode] [34;1msubmitInstallProposal[0m -> Chaincode code package identifier: basic_1.0:d0b27e1af09f3039dabac82678c64e8807311f9405008efb867ba8895dd643aa
+[0;32mChaincode is installed on peer0.org1[0m
+[0;34mInstall chaincode on peer0.org2...[0m
+[0;34mUsing organization 2[0m
++ peer lifecycle chaincode queryinstalled --output json
++ jq -r 'try (.installed_chaincodes[].package_id)'
++ grep '^basic_1.0:d0b27e1af09f3039dabac82678c64e8807311f9405008efb867ba8895dd643aa$'
++ test 1 -ne 0
++ peer lifecycle chaincode install basic.tar.gz
++ res=0
+[34m2026-12-04 06:13:49.944 UTC 0001 INFO[0m [cli.lifecycle.chaincode] [34;1msubmitInstallProposal[0m -> Installed remotely: response:<status:200 payload:"\nJbasic_1.0:d0b27e1af09f3039dabac82678c64e8807311f9405008efb867ba8895dd643aa\022\tbasic_1.0" > 
+[34m2026-12-04 06:13:49.944 UTC 0002 INFO[0m [cli.lifecycle.chaincode] [34;1msubmitInstallProposal[0m -> Chaincode code package identifier: basic_1.0:d0b27e1af09f3039dabac82678c64e8807311f9405008efb867ba8895dd643aa
+[0;32mChaincode is installed on peer0.org2[0m
+++ peer lifecycle chaincode querycommitted --channelID mychannel --name basic
+++ sed -n '/Version:/{s/.*Sequence: //; s/, Endorsement Plugin:.*$//; p;}'
+Error: query failed with status: 404 - namespace basic is not defined
++ COMMITTED_CC_SEQUENCE=
++ res=0
+[0;34mUsing organization 1[0m
++ peer lifecycle chaincode queryinstalled --output json
++ jq -r 'try (.installed_chaincodes[].package_id)'
++ grep '^basic_1.0:d0b27e1af09f3039dabac82678c64e8807311f9405008efb867ba8895dd643aa$'
++ res=0
+basic_1.0:d0b27e1af09f3039dabac82678c64e8807311f9405008efb867ba8895dd643aa
+[0;32mQuery installed successful on peer0.org1 on channel[0m
+[0;34mUsing organization 1[0m
++ peer lifecycle chaincode approveformyorg -o localhost:7050 --ordererTLSHostnameOverride orderer.example.com --tls --cafile /home/hrishi/pharmachain-spike/fabric-samples/test-network/organizations/ordererOrganizations/example.com/tlsca/tlsca.example.com-cert.pem --channelID mychannel --name basic --version 1.0 --package-id basic_1.0:d0b27e1af09f3039dabac82678c64e8807311f9405008efb867ba8895dd643aa --sequence 1
++ res=0
+[34m2026-12-04 06:13:52.099 UTC 0001 INFO[0m [chaincodeCmd] [34;1mClientWait[0m -> txid [9b09705858a2ab407408f19426826b8173899a3b1d401988f3580e1bf8fe52a5] committed with status (VALID) at localhost:7051
+[0;32mChaincode definition approved on peer0.org1 on channel 'mychannel'[0m
+[0;34mUsing organization 1[0m
+[0;34mChecking the commit readiness of the chaincode definition on peer0.org1 on channel 'mychannel'...[0m
+[0;34mAttempting to check the commit readiness of the chaincode definition on peer0.org1, Retry after 3 seconds.[0m
++ peer lifecycle chaincode checkcommitreadiness --channelID mychannel --name basic --version 1.0 --sequence 1 --output json
++ res=0
+{
+	"approvals": {
+		"Org1MSP": true,
+		"Org2MSP": false
+	}
+}
+[0;34mChecking the commit readiness of the chaincode definition successful on peer0.org1 on channel 'mychannel'[0m
+[0;34mUsing organization 2[0m
+[0;34mChecking the commit readiness of the chaincode definition on peer0.org2 on channel 'mychannel'...[0m
+[0;34mAttempting to check the commit readiness of the chaincode definition on peer0.org2, Retry after 3 seconds.[0m
++ peer lifecycle chaincode checkcommitreadiness --channelID mychannel --name basic --version 1.0 --sequence 1 --output json
++ res=0
+{
+	"approvals": {
+		"Org1MSP": true,
+		"Org2MSP": false
+	}
+}
+[0;34mChecking the commit readiness of the chaincode definition successful on peer0.org2 on channel 'mychannel'[0m
+[0;34mUsing organization 2[0m
++ peer lifecycle chaincode approveformyorg -o localhost:7050 --ordererTLSHostnameOverride orderer.example.com --tls --cafile /home/hrishi/pharmachain-spike/fabric-samples/test-network/organizations/ordererOrganizations/example.com/tlsca/tlsca.example.com-cert.pem --channelID mychannel --name basic --version 1.0 --package-id basic_1.0:d0b27e1af09f3039dabac82678c64e8807311f9405008efb867ba8895dd643aa --sequence 1
++ res=0
+[34m2026-12-04 06:14:00.260 UTC 0001 INFO[0m [chaincodeCmd] [34;1mClientWait[0m -> txid [fe080ffd056895be750cb1d0ef48f32de23cf0391269e55136a641e24fa86b1c] committed with status (VALID) at localhost:9051
+[0;32mChaincode definition approved on peer0.org2 on channel 'mychannel'[0m
+[0;34mUsing organization 1[0m
+[0;34mChecking the commit readiness of the chaincode definition on peer0.org1 on channel 'mychannel'...[0m
+[0;34mAttempting to check the commit readiness of the chaincode definition on peer0.org1, Retry after 3 seconds.[0m
++ peer lifecycle chaincode checkcommitreadiness --channelID mychannel --name basic --version 1.0 --sequence 1 --output json
++ res=0
+{
+	"approvals": {
+		"Org1MSP": true,
+		"Org2MSP": true
+	}
+}
+[0;34mChecking the commit readiness of the chaincode definition successful on peer0.org1 on channel 'mychannel'[0m
+[0;34mUsing organization 2[0m
+[0;34mChecking the commit readiness of the chaincode definition on peer0.org2 on channel 'mychannel'...[0m
+[0;34mAttempting to check the commit readiness of the chaincode definition on peer0.org2, Retry after 3 seconds.[0m
++ peer lifecycle chaincode checkcommitreadiness --channelID mychannel --name basic --version 1.0 --sequence 1 --output json
++ res=0
+{
+	"approvals": {
+		"Org1MSP": true,
+		"Org2MSP": true
+	}
+}
+[0;34mChecking the commit readiness of the chaincode definition successful on peer0.org2 on channel 'mychannel'[0m
+[0;34mUsing organization 1[0m
+[0;34mUsing organization 2[0m
++ peer lifecycle chaincode commit -o localhost:7050 --ordererTLSHostnameOverride orderer.example.com --tls --cafile /home/hrishi/pharmachain-spike/fabric-samples/test-network/organizations/ordererOrganizations/example.com/tlsca/tlsca.example.com-cert.pem --channelID mychannel --name basic --peerAddresses localhost:7051 --tlsRootCertFiles /home/hrishi/pharmachain-spike/fabric-samples/test-network/organizations/peerOrganizations/org1.example.com/tlsca/tlsca.org1.example.com-cert.pem --peerAddresses localhost:9051 --tlsRootCertFiles /home/hrishi/pharmachain-spike/fabric-samples/test-network/organizations/peerOrganizations/org2.example.com/tlsca/tlsca.org2.example.com-cert.pem --version 1.0 --sequence 1
++ res=0
+[34m2026-12-04 06:14:08.489 UTC 0001 INFO[0m [chaincodeCmd] [34;1mClientWait[0m -> txid [143b43bfb4339a06ef4eb240228380a3201c31ea80e4f75aedc62cc01e63ceff] committed with status (VALID) at localhost:9051
+[34m2026-12-04 06:14:08.491 UTC 0002 INFO[0m [chaincodeCmd] [34;1mClientWait[0m -> txid [143b43bfb4339a06ef4eb240228380a3201c31ea80e4f75aedc62cc01e63ceff] committed with status (VALID) at localhost:7051
+[0;32mChaincode definition committed on channel 'mychannel'[0m
+[0;34mUsing organization 1[0m
+[0;34mQuerying chaincode definition on peer0.org1 on channel 'mychannel'...[0m
+[0;34mAttempting to Query committed status on peer0.org1, Retry after 3 seconds.[0m
++ peer lifecycle chaincode querycommitted --channelID mychannel --name basic
++ res=0
+Committed chaincode definition for chaincode 'basic' on channel 'mychannel':
+Version: 1.0, Sequence: 1, Endorsement Plugin: escc, Validation Plugin: vscc, Approvals: [Org1MSP: true, Org2MSP: true]
+[0;32mQuery chaincode definition successful on peer0.org1 on channel 'mychannel'[0m
+[0;34mUsing organization 2[0m
+[0;34mQuerying chaincode definition on peer0.org2 on channel 'mychannel'...[0m
+[0;34mAttempting to Query committed status on peer0.org2, Retry after 3 seconds.[0m
++ peer lifecycle chaincode querycommitted --channelID mychannel --name basic
++ res=0
+Committed chaincode definition for chaincode 'basic' on channel 'mychannel':
+Version: 1.0, Sequence: 1, Endorsement Plugin: escc, Validation Plugin: vscc, Approvals: [Org1MSP: true, Org2MSP: true]
+[0;32mQuery chaincode definition successful on peer0.org2 on channel 'mychannel'[0m
+[0;34mChaincode initialization is not required[0m
+== Sample chaincode go.mod ==
+module github.com/hyperledger/fabric-samples/asset-transfer-basic/chaincode-go
+
+go 1.25.0
+
+require (
+== InitLedger ==
+[34m2026-12-04 06:14:14.651 UTC 0001 INFO[0m [chaincodeCmd] [34;1mchaincodeInvokeOrQuery[0m -> Chaincode invoke successful. result: status:200 
+== GetAllAssets ==
+[{"AppraisedValue":300,"Color":"blue","ID":"asset1","Owner":"Tomoko","Size":5},{"AppraisedValue":400,"Color":"red","ID":"asset2","Owner":"Brad","Size":5},{"AppraisedValue":500,"Color":"green","ID":"asset3","Owner":"Jin Soo","Size":10},{"AppraisedValue":600,"Color":"yellow","ID":"asset4","Owner":"Max","Size":10},{"AppraisedValue":700,"Color":"black","ID":"asset5","Owner":"Adriana","Size":15},{"AppraisedValue":800,"Color":"white","ID":"asset6","Owner":"Michel","Size":15}]
+== TransferAsset (needs Org1 + Org2 endorsement) ==
+[34m2026-12-04 06:14:17.765 UTC 0001 INFO[0m [chaincodeCmd] [34;1mchaincodeInvokeOrQuery[0m -> Chaincode invoke successful. result: status:200 payload:"Michel" 
+== ReadAsset ==
+{"AppraisedValue":800,"Color":"white","ID":"asset6","Owner":"Christopher","Size":15}
+== Footprint ==
+NAMES                                                                                                   IMAGE
+dev-peer0.org2.example.com-basic_1.0-d0b27e1af09f3039dabac82678c64e8807311f9405008efb867ba8895dd643aa   dev-peer0.org2.example.com-basic_1.0-d0b27e1af09f3039dabac82678c64e8807311f9405008efb867ba8895dd643aa-03203ffdce794b2220d3c83d7d33460ad573ad9546406e7051f36e2dbce64c5f
+dev-peer0.org1.example.com-basic_1.0-d0b27e1af09f3039dabac82678c64e8807311f9405008efb867ba8895dd643aa   dev-peer0.org1.example.com-basic_1.0-d0b27e1af09f3039dabac82678c64e8807311f9405008efb867ba8895dd643aa-5761f048645cbdf8c77ea93b39bf902c6135f8e581658ad87463881f52244408
+peer0.org2.example.com                                                                                  hyperledger/fabric-peer:latest
+orderer.example.com                                                                                     hyperledger/fabric-orderer:latest
+peer0.org1.example.com                                                                                  hyperledger/fabric-peer:latest
+ca_org1                                                                                                 hyperledger/fabric-ca:latest
+ca_org2                                                                                                 hyperledger/fabric-ca:latest
+ca_orderer                                                                                              hyperledger/fabric-ca:latest
+CONTAINER ID   NAME                                                                                                    CPU %     MEM USAGE / LIMIT     MEM %     NET I/O           BLOCK I/O         PIDS
+df3fc3aa7d84   dev-peer0.org2.example.com-basic_1.0-d0b27e1af09f3039dabac82678c64e8807311f9405008efb867ba8895dd643aa   0.00%     6.242MiB / 2GiB       0.30%     10.4kB / 7.68kB   0B / 0B           10
+88cc01b17605   dev-peer0.org1.example.com-basic_1.0-d0b27e1af09f3039dabac82678c64e8807311f9405008efb867ba8895dd643aa   0.00%     6.34MiB / 2GiB        0.31%     16.1kB / 10.5kB   0B / 0B           10
+5e879f844b66   peer0.org2.example.com                                                                                  0.90%     148.8MiB / 9.712GiB   1.50%     3.04MB / 198kB    123kB / 3.3MB     13
+857a1fe7ef81   orderer.example.com                                                                                     0.04%     20.73MiB / 9.712GiB   0.21%     96.5kB / 286kB    26.8MB / 311kB    14
+036f398e48a8   peer0.org1.example.com                                                                                  0.85%     152.9MiB / 9.712GiB   1.54%     3.06MB / 222kB    5.34MB / 3.3MB    14
+f45683f07850   ca_org1                                                                                                 0.00%     10.7MiB / 9.712GiB    0.11%     32.1kB / 50kB     7.27MB / 737kB    12
+6bc4df6c24f4   ca_org2                                                                                                 0.00%     11.3MiB / 9.712GiB    0.11%     29.8kB / 44.2kB   14.6MB / 737kB    13
+d574c75a7571   ca_orderer                                                                                              0.00%     11.59MiB / 9.712GiB   0.12%     53kB / 84.7kB     2.86MB / 1.05MB   12
+               total        used        free      shared  buff/cache   available
+Mem:           9.7Gi       1.4Gi       6.0Gi       5.7Mi       2.5Gi       8.3Gi
+Swap:          4.0Gi          0B       4.0Gi
+[0;34mUsing docker and docker-compose[0m
+[0;34mStopping network[0m
+ Container ca_orderer  Stopping
+ Container ca_org2  Stopping
+ Container ca_org1  Stopping
+ Container peer0.org1.example.com  Stopping
+ Container peer0.org2.example.com  Stopping
+ Container orderer.example.com  Stopping
+ Container orderer.example.com  Stopped
+ Container orderer.example.com  Removing
+ Container orderer.example.com  Removed
+ Container peer0.org2.example.com  Stopped
+ Container peer0.org2.example.com  Removing
+ Container peer0.org2.example.com  Removed
+ Container peer0.org1.example.com  Stopped
+ Container peer0.org1.example.com  Removing
+ Container peer0.org1.example.com  Removed
+ Container ca_org2  Stopped
+ Container ca_org2  Removing
+ Container ca_org2  Removed
+ Container ca_org1  Stopped
+ Container ca_org1  Removing
+ Container ca_org1  Removed
+ Container ca_orderer  Stopped
+ Container ca_orderer  Removing
+ Container ca_orderer  Removed
+ Volume compose_peer0.org2.example.com  Removing
+ Volume compose_orderer.example.com  Removing
+ Volume compose_peer0.org1.example.com  Removing
+ Network fabric_test  Removing
+ Volume compose_peer0.org2.example.com  Removed
+ Volume compose_orderer.example.com  Removed
+ Volume compose_peer0.org1.example.com  Removed
+ Network fabric_test  Removed
+Error response from daemon: get docker_orderer.example.com: no such volume
+Error response from daemon: get docker_peer0.org1.example.com: no such volume
+Error response from daemon: get docker_peer0.org2.example.com: no such volume
+[0;34mRemoving remaining containers[0m
+[0;34mRemoving generated chaincode docker images[0m
+Untagged: dev-peer0.org2.example.com-basic_1.0-d0b27e1af09f3039dabac82678c64e8807311f9405008efb867ba8895dd643aa-03203ffdce794b2220d3c83d7d33460ad573ad9546406e7051f36e2dbce64c5f:latest
+Deleted: sha256:3de7842294f1a4e62678e301d65fa37d1f581cb10800bf32e4654928310b4309
+Untagged: dev-peer0.org1.example.com-basic_1.0-d0b27e1af09f3039dabac82678c64e8807311f9405008efb867ba8895dd643aa-5761f048645cbdf8c77ea93b39bf902c6135f8e581658ad87463881f52244408:latest
+Deleted: sha256:0a71e407a8f9d92037d6aaf82b43978af76caa23d5ab97c6ca32d7a7fbdd27c7
+SPIKE COMPLETE. Log: /home/hrishi/pharmachain/docs/evidence/fabric-spike-2.5.16-20261204-061249.log
