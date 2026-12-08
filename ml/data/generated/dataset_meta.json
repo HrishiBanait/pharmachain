@@ -1,0 +1,109 @@
+{
+  "config": {
+    "seed": 42,
+    "n_batches": 600,
+    "n_mfr": 3,
+    "n_whl": 8,
+    "n_dist": 12,
+    "n_pharm": 60,
+    "start": "2026-01-05",
+    "span_days": 300,
+    "inject_prob": 0.03,
+    "scenarios": [
+      "S1",
+      "S2",
+      "S3",
+      "S4"
+    ],
+    "scenario_weights": {
+      "S1": 1.0,
+      "S2": 0.2,
+      "S3": 1.0,
+      "S4": 0.25,
+      "S5": 1.0
+    },
+    "usual_partners": 3,
+    "off_partner_prob": 0.06,
+    "normal_off_hours_prob": 0.03
+  },
+  "stress_config": {
+    "seed": 1042,
+    "n_batches": 600,
+    "n_mfr": 3,
+    "n_whl": 8,
+    "n_dist": 12,
+    "n_pharm": 60,
+    "start": "2026-01-05",
+    "span_days": 300,
+    "inject_prob": 0.01,
+    "scenarios": [
+      "S5"
+    ],
+    "scenario_weights": {
+      "S1": 1.0,
+      "S2": 0.2,
+      "S3": 1.0,
+      "S4": 0.25,
+      "S5": 1.0
+    },
+    "usual_partners": 3,
+    "off_partner_prob": 0.06,
+    "normal_off_hours_prob": 0.03
+  },
+  "splits": {
+    "test": {
+      "rows": 3754,
+      "suspicious": 195,
+      "suspicious_fraction": 0.0519,
+      "batches": 120,
+      "scenarios": {
+        "N0": 3559,
+        "S4": 77,
+        "S1": 44,
+        "S3": 40,
+        "S2": 34
+      }
+    },
+    "train": {
+      "rows": 11097,
+      "suspicious": 516,
+      "suspicious_fraction": 0.0465,
+      "batches": 360,
+      "scenarios": {
+        "N0": 10581,
+        "S3": 154,
+        "S1": 145,
+        "S4": 115,
+        "S2": 102
+      }
+    },
+    "val": {
+      "rows": 3623,
+      "suspicious": 184,
+      "suspicious_fraction": 0.0508,
+      "batches": 120,
+      "scenarios": {
+        "N0": 3439,
+        "S3": 53,
+        "S2": 52,
+        "S1": 42,
+        "S4": 37
+      }
+    },
+    "stress": {
+      "rows": 20895,
+      "suspicious": 2821,
+      "suspicious_fraction": 0.135,
+      "batches": 600,
+      "scenarios": {
+        "N0": 18074,
+        "S5": 2821
+      }
+    }
+  },
+  "files": {
+    "dataset.csv": "f49539c170567151858ef56d5816d91ee9673ee2466be76620bb3e41901e1c3e",
+    "stress_s5.csv": "cb8ca5ea43a9ddd26d79794511cab49792ed70ed0bbe1b968fbb81db2e4939e1"
+  },
+  "note": "SYNTHETIC DATA. Labels are generator-defined, not real counterfeit status."
+}
