@@ -1,0 +1,55 @@
+{
+  "model_version": "pc-risk-0.1.0",
+  "family": "random_forest",
+  "trained_utc": "2026-12-09T14:05:16.537209+00:00",
+  "seed": 42,
+  "features": [
+    "qty",
+    "qty_ratio",
+    "qty_share_of_batch",
+    "sender_qty_z",
+    "has_history",
+    "partial_count_60m",
+    "sender_tx_60m",
+    "pair_novel",
+    "hour",
+    "is_off_hours",
+    "days_to_expiry",
+    "from_role_code",
+    "to_role_code"
+  ],
+  "threshold": 0.5857877819413705,
+  "threshold_rule": "max F1 on validation",
+  "hyperparameters": {
+    "n_estimators": 300,
+    "max_depth": null,
+    "min_samples_leaf": 5
+  },
+  "training_data": "SYNTHETIC (datagen); labels are generator scenarios, not real counterfeit status",
+  "train_rows": 11097,
+  "val_rows": 3623,
+  "test_rows": 3754,
+  "metrics_test": {
+    "pr_auc": 0.9358449339201026,
+    "roc_auc": 0.9729238261972176,
+    "threshold": 0.5857877819413705,
+    "precision": 0.9606741573033708,
+    "recall": 0.8769230769230769,
+    "f1": 0.9168900804289545,
+    "fpr": 0.001966844619275077
+  },
+  "model_sha256": "2fb5c66d50fd13c1aa085a8bcb4d67d40be9b3f3d46d64b66639ad71929db952",
+  "libraries": {
+    "python": "3.12.3",
+    "scikit-learn": "1.9.1",
+    "xgboost": "3.4.1",
+    "numpy": "2.5.4",
+    "pandas": "3.0.6"
+  },
+  "intended_use": "Advisory suspicious-transaction screening for human review. Never an authority: chaincode rules decide validity.",
+  "limitations": [
+    "Trained and evaluated on synthetic data only",
+    "Not validated against real counterfeit medicines",
+    "Scores are not guaranteed to be calibrated probabilities"
+  ]
+}

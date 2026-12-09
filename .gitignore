@@ -4,3 +4,4 @@ __pycache__/
 *.pyc
 .env
 ml/data/generated/*.csv
+ml/data/generated/*.csv
