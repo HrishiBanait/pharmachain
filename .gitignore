@@ -5,3 +5,5 @@ __pycache__/
 .env
 ml/data/generated/*.csv
 ml/data/generated/*.csv
+*.zip
+*:Zone.Identifier
