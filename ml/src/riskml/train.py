@@ -67,6 +67,8 @@ def fit(family, params, seed, train):
         m.fit(X)  # unsupervised: labels are NOT used
     else:
         m.fit(X, y)
+    if family in ("random_forest", "isolation_forest"):
+        m.set_params(n_jobs=1)  # threaded prediction sums in a varying order -> last-bit noise
     return m
 
 

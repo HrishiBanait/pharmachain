@@ -155,3 +155,10 @@ def test_model_card_and_scorer(data, pipeline):
     assert set(r["reason_codes"]) <= set(REASON_CODES)
     with pytest.raises(ValueError):
         scorer.score({"qty": 1})
+
+
+def test_random_forest_predictions_are_bitwise_repeatable(data):
+    train = data[0][data[0].split == "train"].reset_index(drop=True)
+    test = data[0][data[0].split == "test"].reset_index(drop=True)
+    m = fit("random_forest", {"n_estimators": 100, "max_depth": 8, "min_samples_leaf": 3}, 42, train)
+    assert len({score("random_forest", m, test).tobytes() for _ in range(15)}) == 1

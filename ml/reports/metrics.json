@@ -585,7 +585,7 @@
           {
             "bin": 8,
             "n": 1,
-            "mean_score": 0.896864107587899,
+            "mean_score": 0.8968641075878989,
             "fraction_positive": 1.0
           },
           {
@@ -870,43 +870,43 @@
   },
   "timing_and_size": {
     "rules": {
-      "single_row_ms_median": 1.0294880003129947,
-      "single_row_ms_p95": 1.3589447492449824,
+      "single_row_ms_median": 1.215884500197717,
+      "single_row_ms_p95": 1.694417950693604,
       "batch_rows": 3754,
-      "batch_wall_s": 0.0010848229994735448,
-      "batch_cpu_s": 0.0010649299999982986,
+      "batch_wall_s": 0.0015040039997984422,
+      "batch_cpu_s": 0.0014375659999998902,
       "model_bytes": 0
     },
     "decision_tree": {
-      "single_row_ms_median": 0.8438200002274243,
-      "single_row_ms_p95": 1.0906985504334439,
+      "single_row_ms_median": 1.023043500026688,
+      "single_row_ms_p95": 1.56624749997718,
       "batch_rows": 3754,
-      "batch_wall_s": 0.0008335469992744038,
-      "batch_cpu_s": 0.0008169839999965234,
+      "batch_wall_s": 0.002364145000683493,
+      "batch_cpu_s": 0.0022481569999968087,
       "model_bytes": 6953
     },
     "random_forest": {
-      "single_row_ms_median": 47.5614430006317,
-      "single_row_ms_p95": 51.46723345051214,
+      "single_row_ms_median": 12.109350500395522,
+      "single_row_ms_p95": 13.978347499687514,
       "batch_rows": 3754,
-      "batch_wall_s": 0.0663190899995243,
-      "batch_cpu_s": 0.10022777100000013,
-      "model_bytes": 6188025
+      "batch_wall_s": 0.05724969000038982,
+      "batch_cpu_s": 0.05475318300000254,
+      "model_bytes": 6188009
     },
     "xgboost": {
-      "single_row_ms_median": 1.399514500008081,
-      "single_row_ms_p95": 1.6399402493334487,
+      "single_row_ms_median": 1.6793855002106284,
+      "single_row_ms_p95": 2.4528841496248788,
       "batch_rows": 3754,
-      "batch_wall_s": 0.0038620840005023638,
-      "batch_cpu_s": 0.007684421000000441,
+      "batch_wall_s": 0.00428679399919929,
+      "batch_cpu_s": 0.007906163999997773,
       "model_bytes": 332184
     },
     "isolation_forest": {
-      "single_row_ms_median": 10.915840500274498,
-      "single_row_ms_p95": 12.354922650411023,
+      "single_row_ms_median": 12.972507999620575,
+      "single_row_ms_p95": 14.789761848987837,
       "batch_rows": 3754,
-      "batch_wall_s": 0.03868761900048412,
-      "batch_cpu_s": 0.037814916000002086,
+      "batch_wall_s": 0.04506519900132844,
+      "batch_cpu_s": 0.043092498999996565,
       "model_bytes": 2818301
     }
   },

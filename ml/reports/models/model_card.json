@@ -1,7 +1,7 @@
 {
   "model_version": "pc-risk-0.1.0",
   "family": "random_forest",
-  "trained_utc": "2026-12-09T14:05:16.537209+00:00",
+  "trained_utc": "2026-12-12T13:17:06.310512+00:00",
   "seed": 42,
   "features": [
     "qty",
@@ -38,7 +38,7 @@
     "f1": 0.9168900804289545,
     "fpr": 0.001966844619275077
   },
-  "model_sha256": "2fb5c66d50fd13c1aa085a8bcb4d67d40be9b3f3d46d64b66639ad71929db952",
+  "model_sha256": "8489e7514ea7b7a8d44981295331ab265abc3fb98c14b5748cf9770ecf0a56ea",
   "libraries": {
     "python": "3.12.3",
     "scikit-learn": "1.9.1",

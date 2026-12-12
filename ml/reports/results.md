@@ -80,10 +80,10 @@ Decision tree and XGBoost (no subsampling) are essentially deterministic, so zer
 
 | Model | Single-row median ms | p95 ms | Batch CPU s | Size bytes |
 |---|---|---|---|---|
-| rules | 1.029 | 1.359 | 0.001 | 0 |
-| decision_tree | 0.844 | 1.091 | 0.001 | 6953 |
-| random_forest | 47.561 | 51.467 | 0.100 | 6188025 |
-| xgboost | 1.400 | 1.640 | 0.008 | 332184 |
-| isolation_forest | 10.916 | 12.355 | 0.038 | 2818301 |
+| rules | 1.216 | 1.694 | 0.001 | 0 |
+| decision_tree | 1.023 | 1.566 | 0.002 | 6953 |
+| random_forest | 12.109 | 13.978 | 0.055 | 6188009 |
+| xgboost | 1.679 | 2.453 | 0.008 | 332184 |
+| isolation_forest | 12.973 | 14.790 | 0.043 | 2818301 |
 
 Caveats: labels are generator-defined; the rule baseline's thresholds were fixed a priori (not tuned) by someone who knows the scenarios; early rows of a burst cannot be flagged from earlier history alone; timings come from one machine.
