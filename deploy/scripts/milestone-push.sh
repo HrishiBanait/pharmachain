@@ -13,6 +13,10 @@ if [ -d ml/.venv ] && [ -d ml/tests ]; then
   echo "== ML tests"
   (source ml/.venv/bin/activate && cd ml && python -m pytest -q)
 fi
+if [ -d ml/.venv ] && [ -d backend/tests ]; then
+  echo "== Backend tests"
+  (source ml/.venv/bin/activate && cd backend && python -m pytest -q)
+fi
 
 if ! git diff --quiet || ! git diff --cached --quiet; then
   echo "You have uncommitted changes. Commit them first, then re-run." >&2
