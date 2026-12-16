@@ -7,3 +7,7 @@ ml/data/generated/*.csv
 ml/data/generated/*.csv
 *.zip
 *:Zone.Identifier
+fabric/network/organizations/
+fabric/network/docker/docker-compose-ca.yaml
+fabric/network/generated/
+fabric/network/docker/docker-compose-net.yaml

@@ -1,0 +1,13 @@
+CONTAINER ID   NAME                                     CPU %     MEM USAGE / LIMIT     MEM %     NET I/O           BLOCK I/O         PIDS
+e09b59d92a8a   peer0.distributor.pharmachain.example    1.84%     60.39MiB / 9.712GiB   0.61%     844kB / 811kB     19.7MB / 299kB    15
+4156e0f0c9a8   peer0.wholesaler.pharmachain.example     1.95%     64.4MiB / 9.712GiB    0.65%     867kB / 843kB     5.85MB / 299kB    15
+88d57a92dcf6   orderer.pharmachain.example              0.06%     14.86MiB / 9.712GiB   0.15%     134kB / 92kB      27MB / 115kB      12
+7fed7c48ff82   peer0.pharmacy.pharmachain.example       1.94%     65.09MiB / 9.712GiB   0.65%     847kB / 809kB     11MB / 299kB      17
+50bb653e7ac8   peer0.manufacturer.pharmachain.example   1.90%     59.13MiB / 9.712GiB   0.59%     887kB / 842kB     1.54MB / 299kB    14
+c19e15ba0dd8   peer0.auditor.pharmachain.example        1.88%     69.64MiB / 9.712GiB   0.70%     856kB / 811kB     3.75MB / 299kB    16
+c33f87409f7c   ca_wholesaler                            0.00%     8.137MiB / 9.712GiB   0.08%     4.14kB / 126B     7.75MB / 0B       10
+2bb032893b6c   ca_distributor                           0.00%     9.242MiB / 9.712GiB   0.09%     3.92kB / 126B     152kB / 0B        10
+38cf20dbcee1   ca_manufacturer                          0.00%     9.91MiB / 9.712GiB    0.10%     10.8kB / 9.96kB   4.06MB / 53.2kB   11
+1fa9880247b3   ca_pharmacy                              0.00%     8.078MiB / 9.712GiB   0.08%     3.92kB / 126B     1.32MB / 0B       10
+e38e9a953def   ca_orderer                               0.00%     8.895MiB / 9.712GiB   0.09%     4.14kB / 126B     14.7MB / 0B       10
+b2fda1f598b4   ca_auditor                               0.00%     8.812MiB / 9.712GiB   0.09%     3.8kB / 126B      127kB / 0B        12

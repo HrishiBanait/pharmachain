@@ -1,0 +1,79 @@
+=== setup: participants (auditor bootstraps the registry)
+FAIL: auditor registers itself
+Error: error getting endorser client for invoke: endorser client failed to connect to localhost:11051: failed to create new connection: connection error: desc = "transport: error while dialing: dial tcp 127.0.0.1:11051: connect: connection refused"
+FAIL: auditor registers manufacturer
+Error: error getting endorser client for invoke: endorser client failed to connect to localhost:11051: failed to create new connection: connection error: desc = "transport: error while dialing: dial tcp 127.0.0.1:11051: connect: connection refused"
+FAIL: auditor registers wholesaler
+Error: error getting endorser client for invoke: endorser client failed to connect to localhost:11051: failed to create new connection: connection error: desc = "transport: error while dialing: dial tcp 127.0.0.1:11051: connect: connection refused"
+FAIL: auditor registers distributor
+Error: error getting endorser client for invoke: endorser client failed to connect to localhost:11051: failed to create new connection: connection error: desc = "transport: error while dialing: dial tcp 127.0.0.1:11051: connect: connection refused"
+FAIL: auditor registers pharmacy
+Error: error getting endorser client for invoke: endorser client failed to connect to localhost:11051: failed to create new connection: connection error: desc = "transport: error while dialing: dial tcp 127.0.0.1:11051: connect: connection refused"
+=== happy path
+FAIL: manufacturer registers product
+Error: error getting endorser client for invoke: endorser client failed to connect to localhost:7051: failed to create new connection: connection error: desc = "transport: error while dialing: dial tcp 127.0.0.1:7051: connect: connection refused"
+FAIL: manufacturer registers batch of 1000
+Error: error getting endorser client for invoke: endorser client failed to connect to localhost:7051: failed to create new connection: connection error: desc = "transport: error while dialing: dial tcp 127.0.0.1:7051: connect: connection refused"
+FAIL: manufacturer ships 300 to wholesaler (risk HIGH -> flagged)
+Error: error getting endorser client for invoke: endorser client failed to connect to localhost:7051: failed to create new connection: connection error: desc = "transport: error while dialing: dial tcp 127.0.0.1:7051: connect: connection refused"
+FAIL: transfer is flagged and pending (missing: \\"flagged\\":true)
+Error: error getting endorser client for invoke: endorser client failed to connect to localhost:7051: failed to create new connection: connection error: desc = "transport: error while dialing: dial tcp 127.0.0.1:7051: connect: connection refused"
+FAIL: wholesaler receives 300
+Error: error getting endorser client for invoke: endorser client failed to connect to localhost:8051: failed to create new connection: connection error: desc = "transport: error while dialing: dial tcp 127.0.0.1:8051: connect: connection refused"
+FAIL: pharmacy verifies the batch (read-only)
+Error: error getting endorser client for query: endorser client failed to connect to localhost:10051: failed to create new connection: connection error: desc = "transport: error while dialing: dial tcp 127.0.0.1:10051: connect: connection refused"
+FAIL: batch is registered (missing: "registered":true)
+Error: error getting endorser client for query: endorser client failed to connect to localhost:10051: failed to create new connection: connection error: desc = "transport: error while dialing: dial tcp 127.0.0.1:10051: connect: connection refused"
+FAIL: flagged transfer listed (missing: T1-123535)
+Error: error getting endorser client for query: endorser client failed to connect to localhost:10051: failed to create new connection: connection error: desc = "transport: error while dialing: dial tcp 127.0.0.1:10051: connect: connection refused"
+FAIL: wholesaler holds 300 (missing: "availableQty":300)
+Error: error getting endorser client for query: endorser client failed to connect to localhost:10051: failed to create new connection: connection error: desc = "transport: error while dialing: dial tcp 127.0.0.1:10051: connect: connection refused"
+FAIL: wholesaler ships 100 to distributor
+Error: error getting endorser client for invoke: endorser client failed to connect to localhost:8051: failed to create new connection: connection error: desc = "transport: error while dialing: dial tcp 127.0.0.1:8051: connect: connection refused"
+FAIL: distributor receives only 90 (discrepancy)
+Error: error getting endorser client for invoke: endorser client failed to connect to localhost:9051: failed to create new connection: connection error: desc = "transport: error while dialing: dial tcp 127.0.0.1:9051: connect: connection refused"
+FAIL: transfer marked DISCREPANCY (missing: DISCREPANCY)
+Error: error getting endorser client for invoke: endorser client failed to connect to localhost:9051: failed to create new connection: connection error: desc = "transport: error while dialing: dial tcp 127.0.0.1:9051: connect: connection refused"
+FAIL: auditor reads history
+Error: error getting endorser client for query: endorser client failed to connect to localhost:11051: failed to create new connection: connection error: desc = "transport: error while dialing: dial tcp 127.0.0.1:11051: connect: connection refused"
+FAIL: history lists T1 (missing: T1-123535)
+Error: error getting endorser client for query: endorser client failed to connect to localhost:11051: failed to create new connection: connection error: desc = "transport: error while dialing: dial tcp 127.0.0.1:11051: connect: connection refused"
+FAIL: history lists T2 (missing: T2-123535)
+Error: error getting endorser client for query: endorser client failed to connect to localhost:11051: failed to create new connection: connection error: desc = "transport: error while dialing: dial tcp 127.0.0.1:11051: connect: connection refused"
+=== rejection paths
+FAIL: pharmacy cannot register products (expected ERR_ROLE_NOT_ALLOWED)
+Error: error getting endorser client for invoke: endorser client failed to connect to localhost:10051: failed to create new connection: connection error: desc = "transport: error while dialing: dial tcp 127.0.0.1:10051: connect: connection refused"
+FAIL: wholesaler cannot manage participants (expected ERR_ROLE_NOT_ALLOWED)
+Error: error getting endorser client for invoke: endorser client failed to connect to localhost:8051: failed to create new connection: connection error: desc = "transport: error while dialing: dial tcp 127.0.0.1:8051: connect: connection refused"
+FAIL: wholesaler cannot move more than it holds (expected ERR_INSUFFICIENT_QUANTITY)
+Error: error getting endorser client for invoke: endorser client failed to connect to localhost:8051: failed to create new connection: connection error: desc = "transport: error while dialing: dial tcp 127.0.0.1:8051: connect: connection refused"
+FAIL: manufacturer cannot skip a tier (expected ERR_INVALID_ROUTE)
+Error: error getting endorser client for invoke: endorser client failed to connect to localhost:7051: failed to create new connection: connection error: desc = "transport: error while dialing: dial tcp 127.0.0.1:7051: connect: connection refused"
+FAIL: replayed request id is refused (expected ERR_DUPLICATE_REQUEST)
+Error: error getting endorser client for invoke: endorser client failed to connect to localhost:7051: failed to create new connection: connection error: desc = "transport: error while dialing: dial tcp 127.0.0.1:7051: connect: connection refused"
+FAIL: only the addressed recipient can receive (expected ERR_NOT_RECIPIENT)
+Error: error getting endorser client for invoke: endorser client failed to connect to localhost:9051: failed to create new connection: connection error: desc = "transport: error while dialing: dial tcp 127.0.0.1:9051: connect: connection refused"
+FAIL: unknown batch is not found (expected ERR_NOT_FOUND)
+Error: error getting endorser client for query: endorser client failed to connect to localhost:10051: failed to create new connection: connection error: desc = "transport: error while dialing: dial tcp 127.0.0.1:10051: connect: connection refused"
+FAIL: bad batch id is rejected (expected ERR_INVALID_INPUT)
+Error: error getting endorser client for query: endorser client failed to connect to localhost:10051: failed to create new connection: connection error: desc = "transport: error while dialing: dial tcp 127.0.0.1:10051: connect: connection refused"
+=== lifecycle
+FAIL: manufacturer quarantines the batch
+Error: error getting endorser client for invoke: endorser client failed to connect to localhost:7051: failed to create new connection: connection error: desc = "transport: error while dialing: dial tcp 127.0.0.1:7051: connect: connection refused"
+FAIL: quarantined batch cannot be shipped (expected ERR_BATCH_NOT_ACTIVE)
+Error: error getting endorser client for invoke: endorser client failed to connect to localhost:7051: failed to create new connection: connection error: desc = "transport: error while dialing: dial tcp 127.0.0.1:7051: connect: connection refused"
+FAIL: manufacturer cannot release a quarantine (expected ERR_ROLE_NOT_ALLOWED)
+Error: error getting endorser client for invoke: endorser client failed to connect to localhost:7051: failed to create new connection: connection error: desc = "transport: error while dialing: dial tcp 127.0.0.1:7051: connect: connection refused"
+FAIL: release needs a reason (expected ERR_REASON_REQUIRED)
+Error: error getting endorser client for invoke: endorser client failed to connect to localhost:11051: failed to create new connection: connection error: desc = "transport: error while dialing: dial tcp 127.0.0.1:11051: connect: connection refused"
+FAIL: auditor releases with a reason
+Error: error getting endorser client for invoke: endorser client failed to connect to localhost:11051: failed to create new connection: connection error: desc = "transport: error while dialing: dial tcp 127.0.0.1:11051: connect: connection refused"
+FAIL: shipping works again (20 units, left in transit)
+Error: error getting endorser client for invoke: endorser client failed to connect to localhost:7051: failed to create new connection: connection error: desc = "transport: error while dialing: dial tcp 127.0.0.1:7051: connect: connection refused"
+=== conservation on the live ledger
+FAIL: read custody
+Error: error getting endorser client for query: endorser client failed to connect to localhost:11051: failed to create new connection: connection error: desc = "transport: error while dialing: dial tcp 127.0.0.1:11051: connect: connection refused"
+FAIL: conservation: got 'bad', expected 1000
+Error: error getting endorser client for query: endorser client failed to connect to localhost:11051: failed to create new connection: connection error: desc = "transport: error while dialing: dial tcp 127.0.0.1:11051: connect: connection refused"
+=== summary: 0 passed, 36 failed. Log: /home/hrishi/pharmachain/docs/evidence/e2e-5org-20261216-123535.log
+E2E FAILED

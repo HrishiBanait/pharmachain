@@ -18,6 +18,20 @@ var (
 var holderRoles = []rules.Role{rules.RoleManufacturer, rules.RoleWholesaler, rules.RoleDistributor, rules.RolePharmacy}
 var allRoles = append(append([]rules.Role{}, holderRoles...), rules.RoleAuditor)
 
+// PrefixEnd returns the exclusive upper bound for a range query over all keys with the given
+// prefix (the smallest string greater than every string starting with prefix). "" means unbounded.
+func PrefixEnd(prefix string) string {
+	b := []byte(prefix)
+	for len(b) > 0 {
+		if b[len(b)-1] < 0xff {
+			b[len(b)-1]++
+			return string(b)
+		}
+		b = b[:len(b)-1]
+	}
+	return ""
+}
+
 func key(parts ...string) string { return strings.Join(parts, "~") }
 
 func decodeJSON[T any](k string, b []byte) (*T, error) {

@@ -1,0 +1,71 @@
+=== setup: participants (auditor bootstraps the registry)
+PASS: auditor registers itself
+PASS: auditor registers manufacturer
+PASS: auditor registers wholesaler
+PASS: auditor registers distributor
+PASS: auditor registers pharmacy
+=== happy path
+FAIL: manufacturer registers product
+Error: endorsement failure during invoke. response: status:500 message:"ERR_NOT_PARTICIPANT: organization ManufacturerMSP is not registered" 
+FAIL: manufacturer registers batch of 1000
+Error: endorsement failure during invoke. response: status:500 message:"ERR_NOT_PARTICIPANT: organization ManufacturerMSP is not registered" 
+FAIL: manufacturer ships 300 to wholesaler (risk HIGH -> flagged)
+Error: endorsement failure during invoke. response: status:500 message:"ERR_NOT_PARTICIPANT: organization ManufacturerMSP is not registered" 
+FAIL: transfer is flagged and pending (missing: \\"flagged\\":true)
+Error: endorsement failure during invoke. response: status:500 message:"ERR_NOT_PARTICIPANT: organization ManufacturerMSP is not registered" 
+FAIL: wholesaler receives 300
+Error: endorsement failure during invoke. response: status:500 message:"ERR_NOT_PARTICIPANT: organization WholesalerMSP is not registered" 
+FAIL: pharmacy verifies the batch (read-only)
+Error: endorsement failure during query. response: status:500 message:"ERR_NOT_FOUND: batch B-124400 is not registered" 
+FAIL: batch is registered (missing: "registered":true)
+Error: endorsement failure during query. response: status:500 message:"ERR_NOT_FOUND: batch B-124400 is not registered" 
+FAIL: flagged transfer listed (missing: T1-124400)
+Error: endorsement failure during query. response: status:500 message:"ERR_NOT_FOUND: batch B-124400 is not registered" 
+FAIL: wholesaler holds 300 (missing: "availableQty":300)
+Error: endorsement failure during query. response: status:500 message:"ERR_NOT_FOUND: batch B-124400 is not registered" 
+FAIL: wholesaler ships 100 to distributor
+Error: endorsement failure during invoke. response: status:500 message:"ERR_NOT_PARTICIPANT: organization WholesalerMSP is not registered" 
+FAIL: distributor receives only 90 (discrepancy)
+Error: endorsement failure during invoke. response: status:500 message:"ERR_NOT_PARTICIPANT: organization DistributorMSP is not registered" 
+FAIL: transfer marked DISCREPANCY (missing: DISCREPANCY)
+Error: endorsement failure during invoke. response: status:500 message:"ERR_NOT_PARTICIPANT: organization DistributorMSP is not registered" 
+FAIL: auditor reads history
+Error: endorsement failure during query. response: status:500 message:"ERR_NOT_PARTICIPANT: organization AuditorMSP is not registered" 
+FAIL: history lists T1 (missing: T1-124400)
+Error: endorsement failure during query. response: status:500 message:"ERR_NOT_PARTICIPANT: organization AuditorMSP is not registered" 
+FAIL: history lists T2 (missing: T2-124400)
+Error: endorsement failure during query. response: status:500 message:"ERR_NOT_PARTICIPANT: organization AuditorMSP is not registered" 
+=== rejection paths
+FAIL: pharmacy cannot register products (expected ERR_ROLE_NOT_ALLOWED)
+Error: endorsement failure during invoke. response: status:500 message:"ERR_NOT_PARTICIPANT: organization PharmacyMSP is not registered" 
+PASS: wholesaler cannot manage participants -> ERR_ROLE_NOT_ALLOWED
+FAIL: wholesaler cannot move more than it holds (expected ERR_INSUFFICIENT_QUANTITY)
+Error: endorsement failure during invoke. response: status:500 message:"ERR_NOT_PARTICIPANT: organization WholesalerMSP is not registered" 
+FAIL: manufacturer cannot skip a tier (expected ERR_INVALID_ROUTE)
+Error: endorsement failure during invoke. response: status:500 message:"ERR_NOT_PARTICIPANT: organization ManufacturerMSP is not registered" 
+FAIL: replayed request id is refused (expected ERR_DUPLICATE_REQUEST)
+Error: endorsement failure during invoke. response: status:500 message:"ERR_NOT_PARTICIPANT: organization ManufacturerMSP is not registered" 
+FAIL: only the addressed recipient can receive (expected ERR_NOT_RECIPIENT)
+Error: endorsement failure during invoke. response: status:500 message:"ERR_NOT_PARTICIPANT: organization DistributorMSP is not registered" 
+PASS: unknown batch is not found -> ERR_NOT_FOUND
+PASS: bad batch id is rejected -> ERR_INVALID_INPUT
+=== lifecycle
+FAIL: manufacturer quarantines the batch
+Error: endorsement failure during invoke. response: status:500 message:"ERR_NOT_PARTICIPANT: organization ManufacturerMSP is not registered" 
+FAIL: quarantined batch cannot be shipped (expected ERR_BATCH_NOT_ACTIVE)
+Error: endorsement failure during invoke. response: status:500 message:"ERR_NOT_PARTICIPANT: organization ManufacturerMSP is not registered" 
+FAIL: manufacturer cannot release a quarantine (expected ERR_ROLE_NOT_ALLOWED)
+Error: endorsement failure during invoke. response: status:500 message:"ERR_NOT_PARTICIPANT: organization ManufacturerMSP is not registered" 
+FAIL: release needs a reason (expected ERR_REASON_REQUIRED)
+Error: endorsement failure during invoke. response: status:500 message:"ERR_NOT_FOUND: batch B-124400 is not registered" 
+FAIL: auditor releases with a reason
+Error: endorsement failure during invoke. response: status:500 message:"ERR_NOT_FOUND: batch B-124400 is not registered" 
+FAIL: shipping works again (20 units, left in transit)
+Error: endorsement failure during invoke. response: status:500 message:"ERR_NOT_PARTICIPANT: organization ManufacturerMSP is not registered" 
+=== conservation on the live ledger
+FAIL: read custody
+Error: endorsement failure during query. response: status:500 message:"ERR_NOT_FOUND: batch B-124400 is not registered" 
+FAIL: conservation: got 'bad', expected 1000
+Error: endorsement failure during query. response: status:500 message:"ERR_NOT_FOUND: batch B-124400 is not registered" 
+=== summary: 8 passed, 28 failed. Log: /home/hrishi/pharmachain/docs/evidence/e2e-5org-20261216-124400.log
+E2E FAILED
