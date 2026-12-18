@@ -1,0 +1,43 @@
+=== setup: participants (auditor bootstraps the registry)
+PASS: auditor registers itself
+PASS: auditor registers manufacturer
+PASS: auditor registers wholesaler
+PASS: auditor registers distributor
+PASS: auditor registers pharmacy
+=== happy path
+PASS: manufacturer registers product
+PASS: manufacturer registers batch of 1000
+PASS: manufacturer ships 300 to wholesaler (risk HIGH -> flagged)
+PASS: transfer is flagged and pending
+PASS: wholesaler receives 300
+PASS: pharmacy verifies the batch (read-only)
+PASS: batch is registered
+PASS: flagged transfer listed
+PASS: wholesaler holds 300
+PASS: wholesaler ships 100 to distributor
+PASS: distributor receives only 90 (discrepancy)
+PASS: transfer marked DISCREPANCY
+PASS: auditor reads history
+PASS: history lists T1
+PASS: history lists T2
+=== rejection paths
+PASS: pharmacy cannot register products -> ERR_ROLE_NOT_ALLOWED
+PASS: wholesaler cannot manage participants -> ERR_ROLE_NOT_ALLOWED
+PASS: wholesaler cannot move more than it holds -> ERR_INSUFFICIENT_QUANTITY
+PASS: manufacturer cannot skip a tier -> ERR_INVALID_ROUTE
+PASS: replayed request id is refused -> ERR_DUPLICATE_REQUEST
+PASS: only the addressed recipient can receive -> ERR_NOT_RECIPIENT
+PASS: unknown batch is not found -> ERR_NOT_FOUND
+PASS: bad batch id is rejected -> ERR_INVALID_INPUT
+=== lifecycle
+PASS: manufacturer quarantines the batch
+PASS: quarantined batch cannot be shipped -> ERR_BATCH_NOT_ACTIVE
+PASS: manufacturer cannot release a quarantine -> ERR_ROLE_NOT_ALLOWED
+PASS: release needs a reason -> ERR_REASON_REQUIRED
+PASS: auditor releases with a reason
+PASS: shipping works again (20 units, left in transit)
+=== conservation on the live ledger
+PASS: read custody
+PASS: available + in transit + damaged + disputed = 1000 (initial quantity)
+=== summary: 36 passed, 0 failed. Log: /home/hrishi/pharmachain/docs/evidence/e2e-5org-20261218-071501.log
+E2E OK

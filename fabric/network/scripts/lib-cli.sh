@@ -39,12 +39,15 @@ retry_leader() {
   printf '%s\n' "$out"; return 1
 }
 
+# NOTE: --waitForEvent makes the CLI wait until the transaction is COMMITTED (and fails if it was invalidated, e.g. by an
+# MVCC read conflict). Without it the CLI returns as soon as the orderer accepts the transaction, and back-to-back
+# transactions that touch the same keys end up in one block and conflict.
 # cc_invoke <caller-org> <comma-separated endorsing orgs> <json>   (as the caller's appuser)
 cc_invoke() {
   local caller=$1 endorsers=$2 json=$3 flags=()
   mapfile -t flags < <(IFS=, read -ra E <<<"$endorsers"; peer_flags "${E[@]}")
   retry_leader peer_as "$caller" appuser chaincode invoke -o "localhost:$ORDERER_PORT" --ordererTLSHostnameOverride "orderer.$DOMAIN" \
-    --tls --cafile "$ORDERER_TLS_CA" -C "$CHANNEL_NAME" -n "$CC_NAME" "${flags[@]}" -c "$json"
+    --tls --cafile "$ORDERER_TLS_CA" -C "$CHANNEL_NAME" -n "$CC_NAME" --waitForEvent "${flags[@]}" -c "$json"
 }
 
 # cc_query <caller-org> <json>

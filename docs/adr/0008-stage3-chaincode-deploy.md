@@ -22,3 +22,13 @@
 ## Known issue
 `go get ...@latest` selects contract API v2.2.4, which requires Go 1.26.7 and rewrites go.mod accordingly. The chaincode builder image
 may not support that. `pin-deps.sh` pins to the sample's versions instead.
+
+## First real run: MVCC conflicts found (lesson for the bridge and the experiments)
+The first end-to-end run on the real network had 5 registration transactions land in ONE block; only the first was valid and four were
+invalidated with MVCC_READ_CONFLICT (each had read `PART~AuditorMSP`, which the first transaction in the block wrote). The cause was the
+test harness: `peer chaincode invoke` returns once the orderer accepts the transaction unless `--waitForEvent` is given, so the next
+transaction was endorsed against stale state. The CLI reported success for all five.
+Consequences:
+- The test now passes `--waitForEvent` (it also fails if the transaction is invalidated) and pauses one second after each invoke.
+- The Go bridge must wait for the commit status and retry on MVCC_READ_CONFLICT; a successful submit call is not a committed transaction.
+- The failed-transaction rate under concurrency is a first-class result for the benchmarks (hot keys: participant records, batch holdings).

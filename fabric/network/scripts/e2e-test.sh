@@ -22,7 +22,7 @@ expect_err() { local d=$1 code=$2; shift 2; if OUT="$("$@" 2>&1)"; then fail "$d
 has() { if grep -q -- "$2" <<<"$OUT"; then pass "$1"; else fail "$1 (missing: $2)" "$OUT"; fi; }
 
 # endorsers: the caller's organization plus the auditor (or the manufacturer when the auditor calls)
-inv() { local who=$1 json=$2 e="$1,auditor"; [ "$who" = auditor ] && e="auditor,manufacturer"; cc_invoke "$who" "$e" "$json"; }
+inv() { local who=$1 json=$2 e="$1,auditor" rc; [ "$who" = auditor ] && e="auditor,manufacturer"; cc_invoke "$who" "$e" "$json"; rc=$?; sleep 1; return $rc; }
 A() { local IFS=,; printf '{"function":"%s","Args":[' "$1"; shift; local first=1 a; for a in "$@"; do [ $first -eq 1 ] || printf ','; printf '"%s"' "$a"; first=0; done; printf ']}'; }
 
 echo "=== setup: participants (auditor bootstraps the registry)"
