@@ -24,6 +24,8 @@ from sqlalchemy.pool import StaticPool
 
 from .app import DevHeaderAuth, create_app, deny_all
 from .audit import AuditLog
+from .directory import DbDirectory
+from .documents import document_router
 from .auth import JwtAuth, LoginLimiter, auth_router
 from .db import metadata, transfer_log
 from .features import OnlineFeatureState
@@ -62,6 +64,13 @@ def restore_feature_state(engine) -> OnlineFeatureState:
     return OnlineFeatureState.from_history(rows)
 
 
+def resolve_roles(env, engine) -> dict:
+    """Organization -> role: the explicit PHARMACHAIN_ORG_ROLES JSON if given, otherwise the database directory (seeded once)."""
+    if env.get("PHARMACHAIN_ORG_ROLES"):
+        return json.loads(env["PHARMACHAIN_ORG_ROLES"])
+    return DbDirectory(engine, seed=DEFAULT_ROLES).all()
+
+
 def create(env=None, scorer=None):
     env = os.environ if env is None else env
     token = env.get("BRIDGE_TOKEN", "")
@@ -80,9 +89,10 @@ def create(env=None, scorer=None):
         scorer = RiskScorer(model_dir)
     engine = make_engine(env.get("DATABASE_URL", "sqlite:///pharmachain.db"))
     metadata.create_all(engine)
-    roles = json.loads(env["PHARMACHAIN_ORG_ROLES"]) if env.get("PHARMACHAIN_ORG_ROLES") else DEFAULT_ROLES
+    directory = (StaticDirectory(json.loads(env["PHARMACHAIN_ORG_ROLES"])) if env.get("PHARMACHAIN_ORG_ROLES")
+                 else DbDirectory(engine, seed=DEFAULT_ROLES))
     deps = Deps(engine=engine, audit=AuditLog(engine), bridge=HttpBridge(env.get("BRIDGE_URL", "http://127.0.0.1:8088"), token),
-                scorer=scorer, directory=StaticDirectory(roles), state=restore_feature_state(engine))
+                scorer=scorer, directory=directory, state=restore_feature_state(engine))
     jwt_auth = None
     if dev:
         log.warning("DEVELOPMENT AUTHENTICATION IS ON: any client can claim any organization and role. Never expose this port.")
@@ -100,4 +110,5 @@ def create(env=None, scorer=None):
             raise RuntimeError("PHARMACHAIN_SERIAL_PEPPER must be at least 32 characters (for example: openssl rand -hex 32)")
         svc = SerialService(engine, pepper, env.get("PHARMACHAIN_PUBLIC_URL", "http://127.0.0.1:8000"))
         app.include_router(serial_router(svc, deps.bridge, auth))
+    app.include_router(document_router(deps.bridge))
     return app

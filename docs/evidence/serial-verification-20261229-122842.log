@@ -1,0 +1,8 @@
+=== PharmaChain Serial Verification Evidence ===
+Tue Dec 29 12:28:42 UTC 2026
+=== First scan ===
+{"registered":true,"scan_count":3,"first_scan_ts":"2026-12-29T12:27:52Z","possible_copy":true,"message":"This pack was already verified 2 time(s) before, first on 2026-12-29T12:27:52Z. This can mean a copied code: check the physical pack.","batch":{"batchId":"B-122455","status":"ACTIVE","expiryDate":"2028-12-29"},"product":{"medicineName":"Paracetamol","strength":"500mg","dosageForm":"tablet"},"expired":false}
+=== Repeat scan ===
+{"registered":true,"scan_count":4,"first_scan_ts":"2026-12-29T12:27:52Z","possible_copy":true,"message":"This pack was already verified 3 time(s) before, first on 2026-12-29T12:27:52Z. This can mean a copied code: check the physical pack.","batch":{"batchId":"B-122455","status":"ACTIVE","expiryDate":"2028-12-29"},"product":{"medicineName":"Paracetamol","strength":"500mg","dosageForm":"tablet"},"expired":false}
+=== Auditor duplicate report ===
+[{"serial_ref":"9f07b7c20803","batch_id":"B-122455","scan_count":4,"first_scan_ts":"2026-12-29T12:27:52Z","last_scan_ts":"2026-12-29T12:28:42Z"}]
