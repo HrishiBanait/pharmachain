@@ -20,6 +20,18 @@ class LedgerRejection(Exception):
         self.code, self.message = code, message
 
 
+class BridgeUnavailable(Exception):
+    """The bridge or ledger could not be reached, or the outcome of a submitted transaction is unknown."""
+
+
+class BridgeBusy(BridgeUnavailable):
+    """The ledger kept reporting read conflicts after the bridge's retries. The request changed nothing; retry later."""
+
+
+class BridgeError(Exception):
+    """The bridge refused the request itself (bad token, unknown identity, malformed request): a configuration or programming error."""
+
+
 class Bridge(Protocol):
     def verify_identifier(self, batch_id: str) -> dict: ...
     def transfer_custody(self, caller: Identity, request_id: str, transfer: dict) -> dict: ...

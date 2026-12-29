@@ -1,0 +1,19 @@
+PASS: backend is healthy
+PASS: unauthenticated request is refused
+PASS: public verification works and hides custody
+PASS: manufacturer holds stock to work with
+PASS: routine transfer commits
+      routine transfer: band=LOW score=0.10588712835478606 model=pc-risk-0.1.0
+PASS: risk record carries a model version and hash
+PASS: risk is advisory
+PASS: large transfer still commits (ML never blocks)
+      large transfer: band=MEDIUM score=0.456741532765486 flagged: False
+PASS: large transfer scores higher than routine one
+PASS: over-quantity transfer is rejected by the ledger
+PASS: replayed request id is rejected
+PASS: wholesaler cannot ship stock it does not hold
+PASS: auditor sees the rejected attempts with an intact hash chain
+PASS: non-auditors cannot read the audit log
+      pending reviews: 0; this run's large transfer flagged: False
+=== 14 passed, 0 failed
+LIVE DEMO OK

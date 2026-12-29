@@ -7,8 +7,12 @@ cd "$(git rev-parse --show-toplevel)"
 tag="${1:?tag required, e.g. m4-chaincode-core}"
 msg="${2:?message required}"
 
-echo "== Go tests"
+echo "== Go tests (chaincode)"
 (cd fabric/chaincode/pharmachain && go test ./... -count=1)
+if [ -d bridge/api ]; then
+  echo "== Go tests (bridge)"
+  (cd bridge && go test ./api ./config -count=1)
+fi
 if [ -d ml/.venv ] && [ -d ml/tests ]; then
   echo "== ML tests"
   (source ml/.venv/bin/activate && cd ml && python -m pytest -q)

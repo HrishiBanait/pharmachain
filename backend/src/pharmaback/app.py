@@ -4,10 +4,11 @@ from __future__ import annotations
 from typing import Callable, Literal
 
 from fastapi import Depends, FastAPI, HTTPException, Request
+from fastapi.responses import JSONResponse
 from pydantic import BaseModel, Field
 from sqlalchemy import select
 
-from .bridge import Identity, LedgerRejection
+from .bridge import BridgeUnavailable, Identity, LedgerRejection
 from .db import risk_assessments as RA
 from .service import Deps, TransferRequest, review_assessment, submit_transfer
 
@@ -43,6 +44,11 @@ def create_app(deps: Deps, auth: AuthFn = deny_all) -> FastAPI:
         if me.role != "auditor":
             raise HTTPException(403, "auditor role required")
         return me
+
+    @app.exception_handler(BridgeUnavailable)
+    async def bridge_unavailable(request: Request, exc: BridgeUnavailable):
+        # The request may or may not have reached the ledger; the stored assessment stays PENDING for reconciliation.
+        return JSONResponse(status_code=503, content={"detail": "ledger unavailable, retry later"}, headers={"Retry-After": "2"})
 
     @app.get("/health")
     def health():

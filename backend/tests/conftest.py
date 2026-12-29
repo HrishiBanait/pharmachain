@@ -1,4 +1,8 @@
+import re
+import shutil
+import subprocess
 from datetime import datetime, timedelta
+from pathlib import Path
 
 import pytest
 from sqlalchemy import create_engine
@@ -32,3 +36,22 @@ def deps(engine):
     ids = iter(f"A-{i:04d}" for i in range(1, 10000))
     return Deps(engine=engine, audit=AuditLog(engine), bridge=bridge, scorer=StubScorer(), directory=DictDirectory(ROLES),
                 clock=Clock(), new_id=lambda: next(ids))
+
+
+BRIDGE_DIR = Path(__file__).resolve().parents[2] / "bridge"
+BRIDGE_TOKEN = "contract-test-token"
+
+
+@pytest.fixture(scope="session")
+def url(tmp_path_factory):
+    """Starts the REAL Go bridge HTTP layer over a scripted ledger (skips the test when Go or the sources are missing)."""
+    if shutil.which("go") is None or not (BRIDGE_DIR / "cmd/fakebridge").exists():
+        pytest.skip("needs Go and the bridge sources")
+    exe = tmp_path_factory.mktemp("bin") / "fakebridge"
+    subprocess.run(["go", "build", "-o", str(exe), "./cmd/fakebridge"], cwd=BRIDGE_DIR, check=True, capture_output=True)
+    proc = subprocess.Popen([str(exe), "-token", BRIDGE_TOKEN], stdout=subprocess.PIPE, text=True)
+    m = re.match(r"listening (\S+)", proc.stdout.readline())
+    assert m, "fake bridge did not start"
+    yield f"http://{m.group(1)}"
+    proc.terminate()
+    proc.wait(timeout=5)

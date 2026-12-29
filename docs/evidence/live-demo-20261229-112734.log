@@ -1,0 +1,4 @@
+PASS: backend is healthy
+PASS: unauthenticated request is refused
+FAIL: public verification works and hides custody  [{"detail":{"registered":false,"code":"ERR_NOT_FOUND"}}]
+FAIL: manufacturer holds stock to work with  [available=0]
