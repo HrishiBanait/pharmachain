@@ -88,6 +88,9 @@ def create(env=None, scorer=None):
             raise RuntimeError(f"no trained model in {model_dir} (set MODEL_DIR; train with python -m riskml.train)")
         scorer = RiskScorer(model_dir)
     engine = make_engine(env.get("DATABASE_URL", "sqlite:///pharmachain.db"))
+    if engine.dialect.name != "sqlite" and env.get("PHARMACHAIN_SKIP_MIGRATION_CHECK") != "1":
+        from .migrations_check import require_migrated
+        require_migrated(engine)
     metadata.create_all(engine)
     directory = (StaticDirectory(json.loads(env["PHARMACHAIN_ORG_ROLES"])) if env.get("PHARMACHAIN_ORG_ROLES")
                  else DbDirectory(engine, seed=DEFAULT_ROLES))

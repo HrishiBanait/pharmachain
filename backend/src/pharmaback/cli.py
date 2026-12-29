@@ -41,6 +41,9 @@ def main(argv=None, env=None) -> int:
             return 1
 
     engine = make_engine(env.get("DATABASE_URL", "sqlite:///pharmachain.db"))
+    if engine.dialect.name != "sqlite" and env.get("PHARMACHAIN_SKIP_MIGRATION_CHECK") != "1":
+        from .migrations_check import require_migrated
+        require_migrated(engine)
     metadata.create_all(engine)
     try:
         if a.cmd == "create-user":

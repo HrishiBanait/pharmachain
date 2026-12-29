@@ -9,7 +9,7 @@ import hashlib
 import json
 from dataclasses import dataclass
 
-from sqlalchemy import insert, select
+from sqlalchemy import insert, select, text
 from sqlalchemy.exc import IntegrityError
 
 from .db import metadata, rejected_attempts as T
@@ -49,6 +49,8 @@ class AuditLog:
         for _ in range(5):  # a concurrent writer may take our seq; retry with the new head
             try:
                 with self.engine.begin() as conn:
+                    if conn.dialect.name == "postgresql":  # serialize appenders; released when the transaction ends
+                        conn.execute(text("SELECT pg_advisory_xact_lock(7283461)"))
                     last = conn.execute(select(T.c.seq, T.c.row_hash).order_by(T.c.seq.desc()).limit(1)).first()
                     seq, prev = (last.seq + 1, last.row_hash) if last else (1, GENESIS)
                     row = {"seq": seq, "ts": ts, "actor_org": actor_org, "actor_role": actor_role, "action": action,
