@@ -12,3 +12,11 @@ fabric/network/docker/docker-compose-ca.yaml
 fabric/network/generated/
 fabric/network/docker/docker-compose-net.yaml
 backend/pharmachain.db
+frontend/node_modules/
+frontend/dist/
+frontend/node_modules/
+frontend/dist/
+frontend/node_modules/
+frontend/dist/
+frontend/node_modules/
+frontend/dist/
