@@ -3,23 +3,27 @@
 A serial id is 128 random bits (26 base32 characters). The QR code encodes a URL containing it: an identifier, never a
 credential. Only HMAC-SHA256(pepper, serial id) is stored, so a database leak does not reveal usable ids. Every scan
 through the public endpoint is counted atomically; a repeat scan marks the pack as a POSSIBLE copy (a flag for
-investigation, not proof). Limitation: the scan counters live in the operator's database (off-chain)."""
+investigation, not proof). Repeat scans are also recorded on the ledger (FlagDuplicateScan, auditor service identity),
+best effort: a failure is kept pending (onchain_scan_count < scan_count) and retried by the next sync."""
 from __future__ import annotations
 
 import base64
 import hashlib
 import hmac
 import io
+import logging
 import re
 import secrets
 from datetime import datetime, timezone
 
-from fastapi import APIRouter, Depends, HTTPException, Request
+from fastapi import APIRouter, BackgroundTasks, Depends, HTTPException, Request
 from pydantic import BaseModel, Field
-from sqlalchemy import Boolean, Column, Integer, String, Table, func, insert, select, update
+from sqlalchemy import Boolean, Column, Integer, String, Table, case, func, insert, select, update
 
-from .bridge import BridgeUnavailable, Identity, LedgerRejection
+from .bridge import BridgeError, BridgeUnavailable, Identity, LedgerRejection
 from .db import metadata
+
+log = logging.getLogger("pharmachain")
 
 serials = Table(
     "serials", metadata,
@@ -31,10 +35,12 @@ serials = Table(
     Column("last_scan_ts", String(40), nullable=True),
     Column("scan_count", Integer, nullable=False),
     Column("duplicate_flag", Boolean, nullable=False),
+    Column("onchain_scan_count", Integer, nullable=False, server_default="0"),
 )
 
 SERIAL_RE = re.compile(r"^[A-Z2-7]{26}$")
 BATCH_RE = re.compile(r"^[A-Za-z0-9._-]{1,64}$")
+ALREADY_RECORDED = ("ERR_DUPLICATE_REQUEST", "ERR_STALE_SCAN")
 
 
 def new_serial_id() -> str:
@@ -78,7 +84,7 @@ class SerialService:
         with self.engine.begin() as c:
             c.execute(insert(serials), [{"serial_hash": serial_hash(i, self.pepper), "batch_id": batch_id, "created_by": created_by,
                                          "created_ts": now, "first_scan_ts": None, "last_scan_ts": None, "scan_count": 0,
-                                         "duplicate_flag": False} for i in ids])
+                                         "duplicate_flag": False, "onchain_scan_count": 0} for i in ids])
         return out
 
     def scan(self, serial_id: str):
@@ -97,7 +103,37 @@ class SerialService:
         with self.engine.connect() as c:
             rows = c.execute(select(serials).where(serials.c.duplicate_flag.is_(True)).order_by(serials.c.last_scan_ts.desc()).limit(limit))
             return [{"serial_ref": r.serial_hash[:12], "batch_id": r.batch_id, "scan_count": r.scan_count,
-                     "first_scan_ts": r.first_scan_ts, "last_scan_ts": r.last_scan_ts} for r in rows]
+                     "first_scan_ts": r.first_scan_ts, "last_scan_ts": r.last_scan_ts,
+                     "recorded_on_chain": r.onchain_scan_count} for r in rows]
+
+    def sync_onchain(self, bridge, limit: int = 50) -> dict:
+        """Records pending duplicate flags on the ledger. An answer meaning 'already recorded' counts as recorded."""
+        with self.engine.connect() as c:
+            pending = c.execute(select(serials).where(serials.c.duplicate_flag.is_(True), serials.c.scan_count > serials.c.onchain_scan_count)
+                                .order_by(serials.c.last_scan_ts).limit(limit)).fetchall()
+        recorded = failed = 0
+        for r in pending:
+            try:
+                bridge.flag_duplicate_scan(r.batch_id, r.serial_hash, r.scan_count, r.first_scan_ts)
+            except LedgerRejection as e:
+                if e.code not in ALREADY_RECORDED:
+                    failed += 1
+                    continue
+            except (BridgeUnavailable, BridgeError):
+                failed += 1
+                continue
+            with self.engine.begin() as c:
+                c.execute(update(serials).where(serials.c.serial_hash == r.serial_hash).values(
+                    onchain_scan_count=case((serials.c.onchain_scan_count < r.scan_count, r.scan_count), else_=serials.c.onchain_scan_count)))
+            recorded += 1
+        return {"recorded": recorded, "failed": failed}
+
+
+def _background_sync(svc: SerialService, bridge) -> None:
+    try:
+        svc.sync_onchain(bridge, limit=20)
+    except Exception:  # never let a background failure surface in a public scan
+        log.exception("on-chain duplicate-scan sync failed")
 
 
 class IssueBody(BaseModel):
@@ -129,7 +165,7 @@ def serial_router(svc: SerialService, bridge, auth) -> APIRouter:
         return {"batch_id": batch_id, "serials": svc.issue(batch_id, body.count, me.org)}
 
     @router.get("/v/{serial_id}")
-    def scan(serial_id: str):
+    def scan(serial_id: str, tasks: BackgroundTasks):
         """Public. The QR code of a pack resolves here."""
         res = svc.scan(serial_id) if SERIAL_RE.match(serial_id) else None
         if res is None:
@@ -146,6 +182,8 @@ def serial_router(svc: SerialService, bridge, auth) -> APIRouter:
             out["expired"] = v.get("expiredAtTxTime", False)
         except (LedgerRejection, BridgeUnavailable):
             out["ledger"] = "unavailable"  # the scan is still counted
+        if n > 1:
+            tasks.add_task(_background_sync, svc, bridge)
         return out
 
     @router.get("/serials/duplicates")
@@ -153,5 +191,11 @@ def serial_router(svc: SerialService, bridge, auth) -> APIRouter:
         if me.role != "auditor":
             raise HTTPException(403, "auditor role required")
         return svc.duplicates()
+
+    @router.post("/serials/sync")
+    def sync(me: Identity = Depends(who)):
+        if me.role != "auditor":
+            raise HTTPException(403, "auditor role required")
+        return svc.sync_onchain(bridge, limit=100)
 
     return router

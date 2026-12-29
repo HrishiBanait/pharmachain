@@ -7,6 +7,7 @@ from pharmaback.bridge import Identity, LedgerRejection
 class FakeBridge:
     def __init__(self):
         self.batches, self.holdings, self.requests, self.transfers = {}, {}, set(), {}
+        self.flags, self.flag_error = [], None
         self.calls = 0
 
     def add_batch(self, batch_id, mfr, initial_qty, expiry="2027-12-31"):
@@ -22,6 +23,12 @@ class FakeBridge:
                 "batch": dict(self.batches[batch_id]), "expiredAtTxTime": False, "custody": custody,
                 "pendingTransfers": len(self.transfers),
                 "flaggedTransfers": [t["transferId"] for t in self.transfers.values() if t["flagged"]]}
+
+    def flag_duplicate_scan(self, batch_id, serial_hash, scan_count, first_scan_ts):
+        if self.flag_error is not None:
+            raise self.flag_error
+        self.flags.append({"batch_id": batch_id, "serial_hash": serial_hash, "scan_count": scan_count, "first_scan_ts": first_scan_ts})
+        return {"ok": True}
 
     def transfer_custody(self, caller: Identity, request_id, t):
         self.calls += 1

@@ -44,3 +44,9 @@ class HttpBridge:
 
     def transfer_custody(self, caller: Identity, request_id: str, transfer: dict) -> dict:
         return self._call("POST", "/v1/transfers", caller.role, json={"requestId": request_id, **transfer})
+
+    def flag_duplicate_scan(self, batch_id: str, serial_hash: str, scan_count: int, first_scan_ts: str) -> dict:
+        """Records a repeat scan on the ledger as the auditor service identity. The request id is derived from the serial and
+        count, so a retry is idempotent (the ledger answers ERR_DUPLICATE_REQUEST or ERR_STALE_SCAN, both meaning 'already recorded')."""
+        args = [f"dup-{serial_hash[:20]}-{scan_count}", batch_id, serial_hash, str(scan_count), first_scan_ts]
+        return self._call("POST", "/v1/tx/FlagDuplicateScan", self._read_org, json={"args": args})

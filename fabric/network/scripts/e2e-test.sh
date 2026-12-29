@@ -65,6 +65,17 @@ expect_err "release needs a reason" ERR_REASON_REQUIRED inv auditor "$(A UpdateS
 expect_ok "auditor releases with a reason" inv auditor "$(A UpdateStatus r-$RUN-q2 $B ACTIVE "lab passed")"
 expect_ok "shipping works again (20 units, left in transit)" inv manufacturer "$(A TransferCustody r-$RUN-t3 T3-$RUN $B WholesalerMSP 20 FORWARD "" "" "" "" LOW)"
 
+echo "=== duplicate-serial flag (on-chain anomaly record)"
+SH="$(printf 'ab%.0s' $(seq 1 32))"   # 64 hex characters
+expect_ok "auditor records a duplicate-scan flag" inv auditor "$(A FlagDuplicateScan r-$RUN-f1 $B $SH 2 2026-12-20T10:00:00Z)"
+has "flag stores the scan count" '\\"scanCount\\":2'
+expect_err "a repeated scan count is refused as stale" ERR_STALE_SCAN inv auditor "$(A FlagDuplicateScan r-$RUN-f2 $B $SH 2 2026-12-20T10:00:00Z)"
+expect_ok "a higher scan count raises the flag" inv auditor "$(A FlagDuplicateScan r-$RUN-f3 $B $SH 3 2026-12-20T10:00:00Z)"
+expect_err "manufacturer cannot raise scan flags" ERR_ROLE_NOT_ALLOWED inv manufacturer "$(A FlagDuplicateScan r-$RUN-f4 $B $SH 4 2026-12-20T10:00:00Z)"
+expect_err "flag for an unknown batch is refused" ERR_NOT_FOUND inv auditor "$(A FlagDuplicateScan r-$RUN-f5 NO-SUCH $SH 2 2026-12-20T10:00:00Z)"
+expect_ok "verification after flagging" cc_query pharmacy "$(A VerifyIdentifier $B)"
+has "verification counts one flagged serial" '"flaggedSerials":1'
+
 echo "=== conservation on the live ledger"
 expect_ok "read custody" cc_query auditor "$(A VerifyIdentifier $B)"
 total="$(jq '[.custody[] | .availableQty + .inTransitOutQty + .damagedQty + .disputedQty] | add' <<<"$OUT" 2>/dev/null || echo bad)"

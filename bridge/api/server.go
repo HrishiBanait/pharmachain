@@ -18,7 +18,7 @@ import (
 // Argument counts of the chaincode functions (state-changing and read-only). Anything else is refused.
 var txArgs = map[string]int{
 	"SetParticipantStatus": 4, "RegisterProduct": 6, "RegisterBatch": 7, "TransferCustody": 11,
-	"ReceiveShipment": 4, "UpdateStatus": 4, "ReportDamaged": 3, "ResolveInTransit": 4,
+	"ReceiveShipment": 4, "UpdateStatus": 4, "ReportDamaged": 3, "ResolveInTransit": 4, "FlagDuplicateScan": 5,
 }
 var queryArgs = map[string]int{"VerifyIdentifier": 1, "GetHistory": 1}
 

@@ -121,6 +121,7 @@ type Verification struct {
 	Custody          []HoldingRecord `json:"custody"`
 	PendingTransfers int             `json:"pendingTransfers"`
 	FlaggedTransfers []string        `json:"flaggedTransfers"`
+	FlaggedSerials   int             `json:"flaggedSerials"`
 }
 
 // HistoryView is the result of GetHistory.

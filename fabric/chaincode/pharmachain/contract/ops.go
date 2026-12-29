@@ -434,6 +434,11 @@ func VerifyIdentifier(l Ledger, batchID string) (*Verification, error) {
 			v.FlaggedTransfers = append(v.FlaggedTransfers, t.TransferID)
 		}
 	}
+	sf, err := l.ListByPrefix(key("SER", batchID) + "~")
+	if err != nil {
+		return nil, err
+	}
+	v.FlaggedSerials = len(sf)
 	return &v, nil
 }
 

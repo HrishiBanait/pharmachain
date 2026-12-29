@@ -119,3 +119,10 @@ func (c *PharmaContract) GetHistory(ctx contractapi.TransactionContextInterface,
 		return contract.GetHistory(l, who, batchID)
 	})
 }
+
+// FlagDuplicateScan records that a serialized pack was scanned more than once (auditor identity only).
+func (c *PharmaContract) FlagDuplicateScan(ctx contractapi.TransactionContextInterface, requestID, batchID, serialHash string, scanCount int64, firstScanTs string) (string, error) {
+	return withCaller(ctx, func(l contract.Ledger, who contract.Caller) (any, error) {
+		return contract.FlagDuplicateScan(l, who, requestID, batchID, serialHash, scanCount, firstScanTs)
+	})
+}
