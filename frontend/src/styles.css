@@ -15,3 +15,8 @@ th, td { border: 1px solid #d0d7de; padding: 0.35rem 0.5rem; text-align: left; f
 select { padding: 0.4rem; max-width: 24rem; }
 ul { list-style: none; padding: 0; }
 li { margin: 0.75rem 0; }
+.skip { position: absolute; left: -999px; top: 0; background: #fff; color: #0b3d5c; padding: 0.5rem 1rem; z-index: 10; }
+.skip:focus { left: 0; }
+:focus-visible { outline: 3px solid #0969da; outline-offset: 2px; }
+main:focus { outline: none; }
+.sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }

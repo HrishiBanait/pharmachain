@@ -81,7 +81,7 @@ function AdminPage() {
       {users === null && !error && <p>Loading…</p>}
       {users && (
         <table>
-          <thead><tr><th>Username</th><th>Organization</th><th>Role</th><th>Status</th><th></th></tr></thead>
+          <thead><tr><th>Username</th><th>Organization</th><th>Role</th><th>Status</th><th><span className="sr">Actions</span></th></tr></thead>
           <tbody>
             {users.map((u) => (
               <tr key={u.username}>

@@ -1,4 +1,6 @@
-import { Link, Route, Routes } from 'react-router-dom'
+import { useEffect, useRef } from 'react'
+import { Link, Route, Routes, useLocation } from 'react-router-dom'
+import { titleFor } from './titles'
 import { useAuth } from './auth'
 import Admin from './pages/Admin'
 import Dashboard from './pages/Dashboard'
@@ -16,7 +18,7 @@ function Header() {
   return (
     <header className="bar">
       <Link to="/" className="brand">PharmaChain</Link>
-      <nav>
+      <nav aria-label="Main">
         {user && user.role !== 'auditor' && <Link to="/dashboard">My dashboard</Link>}
         {user && <Link to="/history">History</Link>}
         {user?.role === 'auditor' && (
@@ -40,11 +42,29 @@ function Header() {
   )
 }
 
+function RouteEffects() {
+  const { pathname } = useLocation()
+  const previousPath = useRef(pathname)
+
+  useEffect(() => {
+    document.title = `${titleFor(pathname)} · PharmaChain`
+
+    if (previousPath.current !== pathname) {
+      previousPath.current = pathname
+      document.getElementById('main')?.focus()
+    }
+  }, [pathname])
+
+  return null
+}
+
 export default function App() {
   return (
     <>
+      <a className="skip" href="#main">Skip to content</a>
+      <RouteEffects />
       <Header />
-      <main>
+      <main id="main" tabIndex={-1}>
         <Routes>
           <Route path="/" element={<Home />} />
           <Route path="/login" element={<Login />} />
