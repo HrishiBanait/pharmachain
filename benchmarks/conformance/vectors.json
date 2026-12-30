@@ -1,0 +1,106 @@
+{
+  "participants": {"MfrOrg": "manufacturer", "Mfr2Org": "manufacturer", "WhlOrg": "wholesaler", "DistOrg": "distributor", "PharmOrg": "pharmacy", "AudOrg": "auditor"},
+  "start": "2026-12-08",
+  "preamble": [
+    {"op": "register_product", "by": "MfrOrg", "product": "P1"},
+    {"op": "register_batch", "by": "MfrOrg", "product": "P1", "batch": "B1", "qty": 1000, "mfg": "2026-11-01", "exp": "2027-12-31"}
+  ],
+  "scenarios": [
+    {"name": "happy_path_two_phase", "steps": [
+      {"op": "check", "org": "MfrOrg", "batch": "B1", "available": 1000, "in_transit": 0},
+      {"op": "transfer", "by": "MfrOrg", "batch": "B1", "to": "WhlOrg", "qty": 300, "id": "T1"},
+      {"op": "check", "org": "MfrOrg", "batch": "B1", "available": 700, "in_transit": 300},
+      {"op": "check", "org": "WhlOrg", "batch": "B1", "available": 0},
+      {"op": "receive", "by": "WhlOrg", "batch": "B1", "id": "T1", "qty": 300},
+      {"op": "check", "org": "WhlOrg", "batch": "B1", "available": 300},
+      {"op": "check", "org": "MfrOrg", "batch": "B1", "available": 700, "in_transit": 0, "disputed": 0}
+    ]},
+    {"name": "short_delivery_records_a_dispute", "steps": [
+      {"op": "transfer", "by": "MfrOrg", "batch": "B1", "to": "WhlOrg", "qty": 300, "id": "T1"},
+      {"op": "receive", "by": "WhlOrg", "batch": "B1", "id": "T1", "qty": 280},
+      {"op": "check", "org": "WhlOrg", "batch": "B1", "available": 280},
+      {"op": "check", "org": "MfrOrg", "batch": "B1", "available": 700, "in_transit": 0, "disputed": 20}
+    ]},
+    {"name": "transfer_rejections", "steps": [
+      {"op": "transfer", "by": "AudOrg", "batch": "B1", "to": "WhlOrg", "qty": 10, "id": "T1", "expect": "ERR_ROLE_NOT_ALLOWED"},
+      {"op": "transfer", "by": "WhlOrg", "batch": "B1", "to": "DistOrg", "qty": 10, "id": "T2", "expect": "ERR_INSUFFICIENT_QUANTITY"},
+      {"op": "transfer", "by": "MfrOrg", "batch": "B1", "to": "PharmOrg", "qty": 10, "id": "T3", "expect": "ERR_INVALID_ROUTE"},
+      {"op": "transfer", "by": "MfrOrg", "batch": "B1", "to": "GhostOrg", "qty": 10, "id": "T4", "expect": "ERR_NOT_PARTICIPANT"},
+      {"op": "transfer", "by": "MfrOrg", "batch": "B1", "to": "WhlOrg", "qty": 0, "id": "T5", "expect": "ERR_INVALID_QUANTITY"},
+      {"op": "transfer", "by": "MfrOrg", "batch": "B1", "to": "WhlOrg", "qty": -3, "id": "T6", "expect": "ERR_INVALID_QUANTITY"},
+      {"op": "transfer", "by": "MfrOrg", "batch": "B1", "to": "WhlOrg", "qty": 1001, "id": "T7", "expect": "ERR_INSUFFICIENT_QUANTITY"},
+      {"op": "transfer", "by": "MfrOrg", "batch": "NOBATCH", "to": "WhlOrg", "qty": 1, "id": "T8", "expect": "ERR_NOT_FOUND"},
+      {"op": "transfer", "by": "WhlOrg", "batch": "B1", "to": "MfrOrg", "qty": 1, "id": "T9", "expect": "ERR_INVALID_ROUTE"},
+      {"op": "transfer", "by": "MfrOrg", "batch": "B1", "to": "WhlOrg", "qty": 10, "id": "bad id", "expect": "ERR_INVALID_INPUT"},
+      {"op": "check", "org": "MfrOrg", "batch": "B1", "available": 1000, "in_transit": 0}
+    ]},
+    {"name": "replay_and_duplicate_ids", "steps": [
+      {"op": "transfer", "by": "MfrOrg", "batch": "B1", "to": "WhlOrg", "qty": 100, "id": "T1", "req": "R1"},
+      {"op": "transfer", "by": "MfrOrg", "batch": "B1", "to": "WhlOrg", "qty": 100, "id": "T2", "req": "R1", "expect": "ERR_DUPLICATE_REQUEST"},
+      {"op": "transfer", "by": "MfrOrg", "batch": "B1", "to": "WhlOrg", "qty": 100, "id": "T1", "req": "R2", "expect": "ERR_ALREADY_EXISTS"},
+      {"op": "check", "org": "MfrOrg", "batch": "B1", "available": 900, "in_transit": 100}
+    ]},
+    {"name": "receipt_rules", "steps": [
+      {"op": "transfer", "by": "MfrOrg", "batch": "B1", "to": "WhlOrg", "qty": 300, "id": "T1"},
+      {"op": "transfer", "by": "MfrOrg", "batch": "B1", "to": "WhlOrg", "qty": 100, "id": "T2"},
+      {"op": "receive", "by": "DistOrg", "batch": "B1", "id": "T1", "qty": 300, "expect": "ERR_NOT_RECIPIENT"},
+      {"op": "receive", "by": "WhlOrg", "batch": "B1", "id": "T1", "qty": 301, "expect": "ERR_RECEIVED_EXCEEDS_SENT"},
+      {"op": "receive", "by": "WhlOrg", "batch": "B1", "id": "T1", "qty": -1, "expect": "ERR_RECEIVED_EXCEEDS_SENT"},
+      {"op": "receive", "by": "WhlOrg", "batch": "B1", "id": "NOPE", "qty": 1, "expect": "ERR_NOT_FOUND"},
+      {"op": "receive", "by": "WhlOrg", "batch": "B1", "id": "T1", "qty": 300},
+      {"op": "receive", "by": "WhlOrg", "batch": "B1", "id": "T1", "qty": 300, "expect": "ERR_TRANSFER_NOT_PENDING"},
+      {"op": "receive", "by": "MfrOrg", "batch": "B1", "id": "T2", "qty": 100, "expect": "ERR_NOT_RECIPIENT"},
+      {"op": "receive", "by": "AudOrg", "batch": "B1", "id": "T2", "qty": 100, "expect": "ERR_ROLE_NOT_ALLOWED"}
+    ]},
+    {"name": "lifecycle_rules", "steps": [
+      {"op": "transfer", "by": "MfrOrg", "batch": "B1", "to": "WhlOrg", "qty": 100, "id": "T1"},
+      {"op": "set_status", "by": "Mfr2Org", "batch": "B1", "status": "QUARANTINED", "reason": "x", "expect": "ERR_NOT_OWNER"},
+      {"op": "set_status", "by": "WhlOrg", "batch": "B1", "status": "QUARANTINED", "reason": "x", "expect": "ERR_ROLE_NOT_ALLOWED"},
+      {"op": "set_status", "by": "MfrOrg", "batch": "B1", "status": "QUARANTINED", "reason": "lab check"},
+      {"op": "transfer", "by": "MfrOrg", "batch": "B1", "to": "WhlOrg", "qty": 10, "id": "T2", "expect": "ERR_BATCH_NOT_ACTIVE"},
+      {"op": "receive", "by": "WhlOrg", "batch": "B1", "id": "T1", "qty": 100, "expect": "ERR_BATCH_NOT_ACTIVE"},
+      {"op": "set_status", "by": "MfrOrg", "batch": "B1", "status": "ACTIVE", "reason": "release", "expect": "ERR_ROLE_NOT_ALLOWED"},
+      {"op": "set_status", "by": "AudOrg", "batch": "B1", "status": "ACTIVE", "reason": "", "expect": "ERR_REASON_REQUIRED"},
+      {"op": "set_status", "by": "AudOrg", "batch": "B1", "status": "ACTIVE", "reason": "lab passed"},
+      {"op": "receive", "by": "WhlOrg", "batch": "B1", "id": "T1", "qty": 100},
+      {"op": "set_status", "by": "AudOrg", "batch": "B1", "status": "RECALLED", "reason": "contamination"},
+      {"op": "set_status", "by": "AudOrg", "batch": "B1", "status": "ACTIVE", "reason": "undo", "expect": "ERR_INVALID_TRANSITION"},
+      {"op": "transfer", "by": "MfrOrg", "batch": "B1", "to": "WhlOrg", "qty": 10, "id": "T3", "expect": "ERR_BATCH_NOT_ACTIVE"},
+      {"op": "set_status", "by": "AudOrg", "batch": "B9", "status": "QUARANTINED", "reason": "x", "expect": "ERR_NOT_FOUND"}
+    ]},
+    {"name": "expiry_rules", "steps": [
+      {"op": "set_status", "by": "PharmOrg", "batch": "B1", "status": "EXPIRED", "expect": "ERR_NOT_YET_EXPIRED"},
+      {"op": "advance_days", "days": 400},
+      {"op": "transfer", "by": "MfrOrg", "batch": "B1", "to": "WhlOrg", "qty": 10, "id": "T1", "expect": "ERR_BATCH_EXPIRED"},
+      {"op": "set_status", "by": "PharmOrg", "batch": "B1", "status": "EXPIRED"},
+      {"op": "set_status", "by": "AudOrg", "batch": "B1", "status": "ACTIVE", "reason": "x", "expect": "ERR_INVALID_TRANSITION"},
+      {"op": "transfer", "by": "MfrOrg", "batch": "B1", "to": "WhlOrg", "qty": 10, "id": "T2", "expect": "ERR_BATCH_NOT_ACTIVE"}
+    ]},
+    {"name": "registration_rules", "steps": [
+      {"op": "register_product", "by": "MfrOrg", "product": "P1", "expect": "ERR_ALREADY_EXISTS"},
+      {"op": "register_product", "by": "WhlOrg", "product": "P2", "expect": "ERR_ROLE_NOT_ALLOWED"},
+      {"op": "register_product", "by": "AudOrg", "product": "P3", "expect": "ERR_ROLE_NOT_ALLOWED"},
+      {"op": "register_product", "by": "MfrOrg", "product": "bad id", "expect": "ERR_INVALID_INPUT"},
+      {"op": "register_batch", "by": "Mfr2Org", "product": "P1", "batch": "B2", "qty": 10, "mfg": "2026-11-01", "exp": "2027-12-31", "expect": "ERR_NOT_OWNER"},
+      {"op": "register_batch", "by": "MfrOrg", "product": "NOPE", "batch": "B2", "qty": 10, "mfg": "2026-11-01", "exp": "2027-12-31", "expect": "ERR_NOT_FOUND"},
+      {"op": "register_batch", "by": "MfrOrg", "product": "P1", "batch": "B1", "qty": 10, "mfg": "2026-11-01", "exp": "2027-12-31", "expect": "ERR_ALREADY_EXISTS"},
+      {"op": "register_batch", "by": "MfrOrg", "product": "P1", "batch": "B2", "qty": 0, "mfg": "2026-11-01", "exp": "2027-12-31", "expect": "ERR_INVALID_QUANTITY"},
+      {"op": "register_batch", "by": "MfrOrg", "product": "P1", "batch": "B2", "qty": 10, "mfg": "2026-11-01", "exp": "2026-10-01", "expect": "ERR_INVALID_DATES"},
+      {"op": "register_batch", "by": "MfrOrg", "product": "P1", "batch": "B2", "qty": 10, "mfg": "2027-01-01", "exp": "2028-01-01", "expect": "ERR_INVALID_DATES"},
+      {"op": "register_batch", "by": "MfrOrg", "product": "P1", "batch": "B2", "qty": 10, "mfg": "2024-01-01", "exp": "2025-01-01", "expect": "ERR_BATCH_EXPIRED"},
+      {"op": "register_batch", "by": "MfrOrg", "product": "P1", "batch": "B2", "qty": 10, "mfg": "01/11/2026", "exp": "2027-12-31", "expect": "ERR_INVALID_DATES"},
+      {"op": "register_batch", "by": "PharmOrg", "product": "P1", "batch": "B2", "qty": 10, "mfg": "2026-11-01", "exp": "2027-12-31", "expect": "ERR_ROLE_NOT_ALLOWED"},
+      {"op": "register_batch", "by": "MfrOrg", "product": "P1", "batch": "B2", "qty": 10, "mfg": "2026-11-01", "exp": "2027-12-31"},
+      {"op": "check", "org": "MfrOrg", "batch": "B2", "available": 10}
+    ]},
+    {"name": "damaged_stock", "steps": [
+      {"op": "damaged", "by": "MfrOrg", "batch": "B1", "qty": 50},
+      {"op": "check", "org": "MfrOrg", "batch": "B1", "available": 950, "damaged": 50},
+      {"op": "damaged", "by": "MfrOrg", "batch": "B1", "qty": 951, "expect": "ERR_INSUFFICIENT_QUANTITY"},
+      {"op": "damaged", "by": "MfrOrg", "batch": "B1", "qty": 0, "expect": "ERR_INVALID_QUANTITY"},
+      {"op": "damaged", "by": "WhlOrg", "batch": "B1", "qty": 1, "expect": "ERR_INSUFFICIENT_QUANTITY"},
+      {"op": "damaged", "by": "AudOrg", "batch": "B1", "qty": 1, "expect": "ERR_ROLE_NOT_ALLOWED"},
+      {"op": "check", "org": "MfrOrg", "batch": "B1", "available": 950, "damaged": 50}
+    ]}
+  ]
+}

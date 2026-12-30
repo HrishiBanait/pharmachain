@@ -85,57 +85,60 @@ def record_hash(rec: dict) -> str:
 
 
 def submit_transfer(d: Deps, caller: Identity, req: TransferRequest) -> dict:
-    with d.lock:  # keeps the live feature state and the clock consistent
+    # The lock guards only the clock and the live feature history. It is NOT held during ledger calls: holding it there
+    # would serialize every transfer and make any concurrency measurement meaningless.
+    with d.lock:
         now = d.clock()
-        payload = req.model_dump()
-        try:
-            info = parse_verification(d.bridge.verify_identifier(req.batch_id), caller.org)
-        except LedgerRejection as e:
-            _audit(d, now, caller, req, payload, e)
-            raise
+    payload = req.model_dump()
+    try:
+        info = parse_verification(d.bridge.verify_identifier(req.batch_id), caller.org)
+    except LedgerRejection as e:
+        _audit(d, now, caller, req, payload, e)
+        raise
 
-        feats, scored = None, {"risk_score": None, "predicted_class": "UNSCORED", "reason_codes": [],
-                               "model_version": "UNAVAILABLE"}
-        to_role = d.directory.role_of(req.to_org)
-        row = {"ts": now, "from_org": caller.org, "to_org": req.to_org, "batch_id": req.batch_id, "qty": req.qty,
-               "available_before": info["available"], "initial_qty": info["initial_qty"], "expiry_date": info["expiry_date"],
-               "from_role": caller.role, "to_role": to_role}
-        if info["available"] > 0 and to_role is not None:  # otherwise the ledger will reject; nothing meaningful to score
-            try:
+    feats, scored = None, {"risk_score": None, "predicted_class": "UNSCORED", "reason_codes": [],
+                           "model_version": "UNAVAILABLE"}
+    to_role = d.directory.role_of(req.to_org)
+    row = {"ts": now, "from_org": caller.org, "to_org": req.to_org, "batch_id": req.batch_id, "qty": req.qty,
+           "available_before": info["available"], "initial_qty": info["initial_qty"], "expiry_date": info["expiry_date"],
+           "from_role": caller.role, "to_role": to_role}
+    if info["available"] > 0 and to_role is not None:  # otherwise the ledger will reject; nothing meaningful to score
+        try:
+            with d.lock:
                 feats = d.state.features(row)
-                scored = d.scorer.score(feats)
-            except Exception:  # ML is advisory: never block the transfer because scoring failed
-                feats, scored = None, {**scored, "predicted_class": "UNSCORED", "model_version": "UNAVAILABLE"}
-        band = risk_band(scored, d.scorer.threshold) if scored["risk_score"] is not None else ""
-        rec = {"assessment_id": d.new_id(), "request_id": req.request_id, "transfer_id": req.transfer_id, "batch_id": req.batch_id,
-               "created_ts": iso(now), "model_version": scored["model_version"], "risk_score": scored["risk_score"],
-               "predicted_class": scored["predicted_class"], "risk_band": band,
-               "reason_codes": list(scored["reason_codes"]), "features": feats or {}}
-        rec["record_hash"] = record_hash(rec)
-        _store(d, rec, "PENDING", "NONE")  # written BEFORE the ledger call, so any hash on the ledger has a stored record
+            scored = d.scorer.score(feats)
+        except Exception:  # ML is advisory: never block the transfer because scoring failed
+            feats, scored = None, {**scored, "predicted_class": "UNSCORED", "model_version": "UNAVAILABLE"}
+    band = risk_band(scored, d.scorer.threshold) if scored["risk_score"] is not None else ""
+    rec = {"assessment_id": d.new_id(), "request_id": req.request_id, "transfer_id": req.transfer_id, "batch_id": req.batch_id,
+           "created_ts": iso(now), "model_version": scored["model_version"], "risk_score": scored["risk_score"],
+           "predicted_class": scored["predicted_class"], "risk_band": band,
+           "reason_codes": list(scored["reason_codes"]), "features": feats or {}}
+    rec["record_hash"] = record_hash(rec)
+    _store(d, rec, "PENDING", "NONE")  # written BEFORE the ledger call, so any hash on the ledger has a stored record
 
-        try:
-            transfer = d.bridge.transfer_custody(caller, req.request_id, {
-                "transferId": req.transfer_id, "batchId": req.batch_id, "toOrg": req.to_org, "qty": req.qty,
-                "type": req.type, "shipmentRef": req.shipment_ref, "riskAssessmentId": rec["assessment_id"],
-                "riskHash": rec["record_hash"], "modelVersion": rec["model_version"], "riskBand": band})
-        except LedgerRejection as e:
-            _finish(d, rec["assessment_id"], "REJECTED", "NONE")
-            _audit(d, now, caller, req, payload, e)
-            raise
-        flagged = band == "HIGH"
-        _finish(d, rec["assessment_id"], "COMMITTED", "PENDING_REVIEW" if flagged else "NONE")
-        if feats is not None:
+    try:
+        transfer = d.bridge.transfer_custody(caller, req.request_id, {
+            "transferId": req.transfer_id, "batchId": req.batch_id, "toOrg": req.to_org, "qty": req.qty,
+            "type": req.type, "shipmentRef": req.shipment_ref, "riskAssessmentId": rec["assessment_id"],
+            "riskHash": rec["record_hash"], "modelVersion": rec["model_version"], "riskBand": band})
+    except LedgerRejection as e:
+        _finish(d, rec["assessment_id"], "REJECTED", "NONE")
+        _audit(d, now, caller, req, payload, e)
+        raise
+    flagged = band == "HIGH"
+    _finish(d, rec["assessment_id"], "COMMITTED", "PENDING_REVIEW" if flagged else "NONE")
+    if feats is not None:
+        with d.lock:
             d.state.update(row)
-            with d.engine.begin() as c:
-                c.execute(insert(TL).values(transfer_id=req.transfer_id, ts=iso(now), batch_id=req.batch_id, from_org=caller.org,
-                                            to_org=req.to_org, from_role=caller.role, to_role=to_role, qty=req.qty,
-                                            available_before=info["available"], initial_qty=info["initial_qty"],
-                                            expiry_date=info["expiry_date"]))
-        return {"transfer": transfer, "risk": {k: rec[k] for k in ("assessment_id", "risk_band", "risk_score", "predicted_class",
-                                                                   "reason_codes", "model_version", "record_hash")},
-                "flagged_for_review": flagged, "advisory": True}
-
+        with d.engine.begin() as c:
+            c.execute(insert(TL).values(transfer_id=req.transfer_id, ts=iso(now), batch_id=req.batch_id, from_org=caller.org,
+                                        to_org=req.to_org, from_role=caller.role, to_role=to_role, qty=req.qty,
+                                        available_before=info["available"], initial_qty=info["initial_qty"],
+                                        expiry_date=info["expiry_date"]))
+    return {"transfer": transfer, "risk": {k: rec[k] for k in ("assessment_id", "risk_band", "risk_score", "predicted_class",
+                                                               "reason_codes", "model_version", "record_hash")},
+            "flagged_for_review": flagged, "advisory": True}
 
 def _audit(d, now, caller, req, payload, err: LedgerRejection):
     d.audit.append(ts=iso(now), actor_org=caller.org, actor_role=caller.role, action="TransferCustody",

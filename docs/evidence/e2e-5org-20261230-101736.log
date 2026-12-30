@@ -1,0 +1,17 @@
+=== setup: participants (auditor bootstraps the registry)
+PASS: auditor registers itself
+PASS: auditor registers manufacturer
+PASS: auditor registers wholesaler
+PASS: auditor registers distributor
+PASS: auditor registers pharmacy
+=== happy path
+PASS: manufacturer registers product
+PASS: manufacturer registers batch of 1000
+PASS: manufacturer ships 300 to wholesaler (risk HIGH -> flagged)
+PASS: transfer is flagged and pending
+PASS: wholesaler receives 300
+PASS: pharmacy verifies the batch (read-only)
+PASS: batch is registered
+PASS: flagged transfer listed
+PASS: wholesaler holds 300
+PASS: wholesaler ships 100 to distributor

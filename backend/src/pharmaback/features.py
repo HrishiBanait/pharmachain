@@ -6,7 +6,7 @@ under a lock). Timestamps are naive UTC datetimes, as in the training data."""
 from __future__ import annotations
 
 import math
-from bisect import bisect_left
+from bisect import bisect_left, insort
 from datetime import date, datetime
 
 from datagen.features import FEATURES, MIN_HISTORY, ROLE_CODE, WINDOW
@@ -60,8 +60,8 @@ class OnlineFeatureState:
         st = self._sender.setdefault(org, [0, 0.0, 0.0])
         st[0] += 1; st[1] += ratio; st[2] += ratio * ratio
         for times in (self._sender_times.setdefault(org, []), self._sb_times.setdefault((org, row["batch_id"]), [])):
-            times.append(ts)
-            del times[:bisect_left(times, ts - _WINDOW)]  # keep only what future windows can need
+            insort(times, ts)  # concurrent commits may finish out of order; keep the list sorted
+            del times[:bisect_left(times, times[-1] - _WINDOW)]  # keep only what future windows can need
         self._pairs.add((org, row["to_org"]))
 
     @classmethod
