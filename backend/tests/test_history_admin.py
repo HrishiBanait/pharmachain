@@ -23,13 +23,13 @@ def fast_scrypt(monkeypatch):
 
 @pytest.fixture
 def parts(deps, engine):
-    auth.users.create(engine, checkfirst=True)
     directory = DbDirectory(engine, seed=ROLES)
     app = create_app(deps, auth=DevHeaderAuth())
     app.include_router(operations_router(deps.bridge, DevHeaderAuth()))
     app.include_router(admin_router(engine, directory, deps.bridge, DevHeaderAuth()))
     return TestClient(app), deps.bridge, directory
-    
+
+
 def new_user(c, name="mike", org="ManufacturerMSP", role="manufacturer", password=PW):
     return c.post("/admin/users", json={"username": name, "org": org, "role": role, "password": password}, headers=AUD)
 

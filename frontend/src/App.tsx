@@ -18,13 +18,13 @@ function Header() {
       <Link to="/" className="brand">PharmaChain</Link>
       <nav>
         {user && user.role !== 'auditor' && <Link to="/dashboard">My dashboard</Link>}
-        {user && <Link to="/history">Batch history</Link>}
+        {user && <Link to="/history">History</Link>}
         {user?.role === 'auditor' && (
           <>
             <Link to="/auditor/review">Review queue</Link>
             <Link to="/auditor/rejected">Rejected attempts</Link>
             <Link to="/auditor/duplicates">Duplicate scans</Link>
-            <Link to="/admin">Administration</Link>
+            <Link to="/admin">Participants</Link>
           </>
         )}
         {user ? (
@@ -49,13 +49,13 @@ export default function App() {
           <Route path="/" element={<Home />} />
           <Route path="/login" element={<Login />} />
           <Route path="/dashboard" element={<Dashboard />} />
+          <Route path="/history" element={<History />} />
+          <Route path="/history/:batch" element={<History />} />
           <Route path="/verify/:batch" element={<VerifyBatch />} />
           <Route path="/v/:serial" element={<ScanPage />} />
           <Route path="/auditor/review" element={<ReviewQueue />} />
           <Route path="/auditor/rejected" element={<RejectedAttempts />} />
           <Route path="/auditor/duplicates" element={<Duplicates />} />
-          <Route path="/history" element={<History />} />
-          <Route path="/history/:batch" element={<History />} />
           <Route path="/admin" element={<Admin />} />
           <Route path="*" element={<p role="alert">Page not found.</p>} />
         </Routes>

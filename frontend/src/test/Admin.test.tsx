@@ -1,7 +1,8 @@
-import { screen } from '@testing-library/react'
+
 import userEvent from '@testing-library/user-event'
 import { describe, expect, it } from 'vitest'
 import { json, renderApp, signedIn, stubFetch } from './helpers'
+import { screen, within } from '@testing-library/react'
 
 const users = [
   { username: 'alice', org: 'AuditorMSP', role: 'auditor', active: true },
@@ -41,7 +42,9 @@ describe('Participants and users', () => {
     const { posted } = setup()
     renderApp('/admin')
     const user = userEvent.setup()
-    await user.selectOptions(await screen.findByLabelText('Organization'), 'PharmacyMSP')
+    const orgSelect = await screen.findByLabelText('Organization')
+    await within(orgSelect).findByText('PharmacyMSP')
+    await user.selectOptions(orgSelect, 'PharmacyMSP')
     expect(screen.getByText('Role: pharmacy')).toBeInTheDocument()
     await user.type(screen.getByLabelText('New username'), 'rita')
     await user.type(screen.getByLabelText('Password'), 'long-enough-pass')
@@ -78,10 +81,13 @@ describe('Participants and users', () => {
   })
 
   it('updates a participant status on the ledger', async () => {
-    const { posted } = setup()
+    const { posted, f } = setup()
     renderApp('/admin')
+    await screen.findByText('mike')
+    console.log('ADMIN FETCH CALLS:', f.mock.calls)
+    console.log('ORGANIZATION SELECT:', screen.getByLabelText('Participant organization').innerHTML)
     const user = userEvent.setup()
-    await user.selectOptions(await screen.findByLabelText('Participant organization'), 'PharmacyMSP')
+    await user.selectOptions(screen.getByLabelText('Participant organization'), 'PharmacyMSP')
     await user.selectOptions(screen.getByLabelText('Credential status'), 'REVOKED')
     await user.click(screen.getByRole('button', { name: 'Update participant' }))
     expect(await screen.findByRole('status')).toHaveTextContent('Participant PharmacyMSP is now REVOKED.')

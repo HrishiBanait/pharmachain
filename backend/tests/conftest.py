@@ -26,8 +26,16 @@ class Clock:
 
 @pytest.fixture
 def engine():
-    return create_engine("sqlite://", poolclass=StaticPool, connect_args={"check_same_thread": False})
+    from pharmaback.auth import users
+    from pharmaback.db import metadata
 
+    engine = create_engine(
+        "sqlite://",
+        poolclass=StaticPool,
+        connect_args={"check_same_thread": False},
+    )
+    metadata.create_all(engine, tables=[users])
+    return engine
 
 @pytest.fixture
 def deps(engine):

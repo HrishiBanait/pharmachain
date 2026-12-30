@@ -97,76 +97,40 @@ function AdminPage() {
         </table>
       )}
 
-      {orgs.length === 0 ? (
-        <p>Loading organizations…</p>
-      ) : (
-        <>
-          <form onSubmit={createUser} className="card">
-            <h2>Create a user</h2>
-            <label htmlFor="u-name">New username</label>
-            <input
-              id="u-name"
-              autoComplete="off"
-              value={form.username}
-              onChange={(e) => setForm((f) => ({ ...f, username: e.target.value }))}
-            />
+      <form onSubmit={createUser} className="card">
+        <h2>Create a user</h2>
+        <label htmlFor="u-name">New username</label>
+        <input id="u-name" autoComplete="off" value={form.username} onChange={(e) => setForm((f) => ({ ...f, username: e.target.value }))} />
+        <label htmlFor="u-org">Organization</label>
+        <select id="u-org" value={userOrg} onChange={(e) => setForm((f) => ({ ...f, org: e.target.value }))}>
+          {orgs.map((o) => (
+            <option key={o.org} value={o.org}>{o.org}</option>
+          ))}
+        </select>
+        <p>Role: {userRole}</p>
+        <label htmlFor="u-pw">Password</label>
+        <input id="u-pw" type="password" autoComplete="new-password" value={form.password} onChange={(e) => setForm((f) => ({ ...f, password: e.target.value }))} />
+        <p>At least 12 characters.</p>
+        <p><button type="submit">Create user</button></p>
+      </form>
 
-            <label htmlFor="u-org">Organization</label>
-            <select
-              id="u-org"
-              value={userOrg}
-              onChange={(e) => setForm((f) => ({ ...f, org: e.target.value }))}
-            >
-              {orgs.map((o) => (
-                <option key={o.org} value={o.org}>{o.org}</option>
-              ))}
-            </select>
-
-            <p>Role: {userRole}</p>
-
-            <label htmlFor="u-pw">Password</label>
-            <input
-              id="u-pw"
-              type="password"
-              autoComplete="new-password"
-              value={form.password}
-              onChange={(e) => setForm((f) => ({ ...f, password: e.target.value }))}
-            />
-
-            <p>At least 12 characters.</p>
-            <p><button type="submit">Create user</button></p>
-          </form>
-
-          <form onSubmit={updateParticipant} className="card">
-            <h2>Participant status on the ledger</h2>
-            <p>Suspending or revoking an organization blocks all its new transactions. History is kept.</p>
-
-            <label htmlFor="p-org">Participant organization</label>
-            <select
-              id="p-org"
-              value={partOrg}
-              onChange={(e) => setPOrg(e.target.value)}
-            >
-              {orgs.map((o) => (
-                <option key={o.org} value={o.org}>{o.org}</option>
-              ))}
-            </select>
-
-            <label htmlFor="p-status">Credential status</label>
-            <select
-              id="p-status"
-              value={pStatus}
-              onChange={(e) => setPStatus(e.target.value)}
-            >
-              <option value="ACTIVE">ACTIVE</option>
-              <option value="SUSPENDED">SUSPENDED</option>
-              <option value="REVOKED">REVOKED</option>
-            </select>
-
-            <p><button type="submit">Update participant</button></p>
-          </form>
-        </>
-      )}
+      <form onSubmit={updateParticipant} className="card">
+        <h2>Participant status on the ledger</h2>
+        <p>Suspending or revoking an organization blocks all its new transactions. History is kept.</p>
+        <label htmlFor="p-org">Participant organization</label>
+        <select id="p-org" value={partOrg} onChange={(e) => setPOrg(e.target.value)}>
+          {orgs.map((o) => (
+            <option key={o.org} value={o.org}>{o.org}</option>
+          ))}
+        </select>
+        <label htmlFor="p-status">Credential status</label>
+        <select id="p-status" value={pStatus} onChange={(e) => setPStatus(e.target.value)}>
+          <option value="ACTIVE">ACTIVE</option>
+          <option value="SUSPENDED">SUSPENDED</option>
+          <option value="REVOKED">REVOKED</option>
+        </select>
+        <p><button type="submit">Update participant</button></p>
+      </form>
     </>
   )
 }

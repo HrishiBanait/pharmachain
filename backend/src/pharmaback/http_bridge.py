@@ -73,3 +73,6 @@ class HttpBridge:
 
     def list_incoming(self, caller) -> list:
         return self._call("GET", "/v1/incoming", caller.role)
+
+    def get_history(self, caller, batch_id: str) -> dict:
+        return self._call("GET", f"/v1/batches/{batch_id}/history", caller.role)

@@ -1,3 +1,4 @@
+import { Link } from 'react-router-dom'
 import type { Holding } from '../types'
 
 export default function Inventory({ items }: { items: Holding[] | null }) {
@@ -11,7 +12,7 @@ export default function Inventory({ items }: { items: Holding[] | null }) {
       <tbody>
         {items.map((h) => (
           <tr key={h.batchId}>
-            <td>{h.batchId}</td>
+            <td><Link to={`/history/${encodeURIComponent(h.batchId)}`}>{h.batchId}</Link></td>
             <td>{h.product ? `${h.product.medicineName} ${h.product.strength}` : '—'}</td>
             <td>{h.availableQty}</td>
             <td>{h.inTransitOutQty}</td>

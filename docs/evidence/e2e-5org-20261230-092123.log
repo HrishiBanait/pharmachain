@@ -1,0 +1,3 @@
+=== setup: participants (auditor bootstraps the registry)
+PASS: auditor registers itself
+PASS: auditor registers manufacturer

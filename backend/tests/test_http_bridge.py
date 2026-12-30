@@ -187,3 +187,14 @@ def test_submit_tx_maps_chaincode_rejections():
     with pytest.raises(LedgerRejection) as e:
         bridge(reply(409, {"code": "ERR_ROLE_NOT_ALLOWED", "message": "no"})).submit_tx(MFR, "RegisterProduct", [])
     assert e.value.code == "ERR_ROLE_NOT_ALLOWED"
+
+
+def test_get_history_uses_the_callers_identity():
+    seen = {}
+
+    def handler(request):
+        seen.update(path=request.url.path, org=request.headers["x-fabric-org"])
+        return httpx.Response(200, json={"result": {"batchHistory": [], "transfers": []}})
+
+    assert bridge(handler).get_history(Identity("PharmacyMSP", "pharmacy"), "B1") == {"batchHistory": [], "transfers": []}
+    assert seen == {"path": "/v1/batches/B1/history", "org": "pharmacy"}

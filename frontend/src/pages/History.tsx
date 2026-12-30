@@ -60,11 +60,7 @@ export default function History() {
         {formError && <p role="alert" className="bad">{formError}</p>}
       </form>
       {state.kind === 'loading' && <p>Loading history…</p>}
-      {state.kind === 'forbidden' && (
-        <p role="alert" className="bad">
-          You have no custody relationship with this batch
-        </p>
-      )}
+      {state.kind === 'forbidden' && <p role="alert" className="bad">You have no custody relationship with this batch, so its history is not available to you.</p>}
       {state.kind === 'missing' && <p role="alert" className="bad">Batch {batch} is not registered.</p>}
       {state.kind === 'error' && <p role="alert" className="bad">The history is unavailable right now. Try again later.</p>}
       {state.kind === 'ok' && (
