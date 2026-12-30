@@ -75,6 +75,12 @@ func NewHandler(l Ledger, cfg Config) (http.Handler, error) {
 	mux.HandleFunc("GET /v1/batches/{id}/history", s.guard(func(w http.ResponseWriter, r *http.Request, id Identity) {
 		s.query(w, r, id, "GetHistory", []string{r.PathValue("id")})
 	}))
+	mux.HandleFunc("GET /v1/holdings", s.guard(func(w http.ResponseWriter, r *http.Request, id Identity) {
+		s.evaluate(w, r, id, "ListHoldings")
+	}))
+	mux.HandleFunc("GET /v1/incoming", s.guard(func(w http.ResponseWriter, r *http.Request, id Identity) {
+		s.evaluate(w, r, id, "ListIncoming")
+	}))
 	return mux, nil
 }
 
@@ -246,4 +252,10 @@ func (s *server) reply(w http.ResponseWriter, out []byte, err error) {
 		s.cfg.Logf("bridge: ledger unavailable: %v", le)
 		writeError(w, http.StatusBadGateway, CodeUnavailable, "ledger unavailable; the outcome of a submitted transaction may be unknown")
 	}
+}
+
+// evaluate runs a read-only chaincode function that takes no arguments (the caller's identity selects the data).
+func (s *server) evaluate(w http.ResponseWriter, r *http.Request, id Identity, fn string) {
+	out, err := s.ledger.Evaluate(r.Context(), id, fn, []string{})
+	s.reply(w, out, err)
 }

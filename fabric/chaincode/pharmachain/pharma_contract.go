@@ -126,3 +126,17 @@ func (c *PharmaContract) FlagDuplicateScan(ctx contractapi.TransactionContextInt
 		return contract.FlagDuplicateScan(l, who, requestID, batchID, serialHash, scanCount, firstScanTs)
 	})
 }
+
+// ListHoldings returns the caller's organization's stock, one record per batch (read-only).
+func (c *PharmaContract) ListHoldings(ctx contractapi.TransactionContextInterface) (string, error) {
+	return withCaller(ctx, func(l contract.Ledger, who contract.Caller) (any, error) {
+		return contract.ListHoldings(l, who)
+	})
+}
+
+// ListIncoming returns the pending shipments addressed to the caller's organization (read-only).
+func (c *PharmaContract) ListIncoming(ctx contractapi.TransactionContextInterface) (string, error) {
+	return withCaller(ctx, func(l contract.Ledger, who contract.Caller) (any, error) {
+		return contract.ListIncoming(l, who)
+	})
+}

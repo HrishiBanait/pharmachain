@@ -83,3 +83,107 @@ def test_unclassified_error_codes_are_not_treated_as_rejections():
 def test_token_is_mandatory():
     with pytest.raises(ValueError):
         HttpBridge("http://x", "")
+
+
+def test_submit_tx_posts_the_arguments_as_the_callers_role():
+    seen = {}
+
+    def handler(request):
+        seen.update(path=request.url.path, org=request.headers["x-fabric-org"], body=json.loads(request.content))
+        return httpx.Response(200, json={"result": {"ok": True}})
+
+    out = bridge(handler).submit_tx(MFR, "RegisterProduct", ["r", "P1", "n", "s", "f", ""])
+    assert out == {"ok": True}
+    assert seen == {"path": "/v1/tx/RegisterProduct", "org": "manufacturer", "body": {"args": ["r", "P1", "n", "s", "f", ""]}}
+
+
+def test_listings_use_the_callers_identity():
+    paths = []
+
+    def handler(request):
+        paths.append((request.url.path, request.headers["x-fabric-org"]))
+        return httpx.Response(200, json={"result": [{"batchId": "B1"}]})
+
+    b = bridge(handler)
+    assert b.list_holdings(MFR) == [{"batchId": "B1"}]
+    assert b.list_incoming(Identity("WholesalerMSP", "wholesaler")) == [{"batchId": "B1"}]
+    assert paths == [("/v1/holdings", "manufacturer"), ("/v1/incoming", "wholesaler")]
+
+
+def test_submit_tx_maps_chaincode_rejections():
+    with pytest.raises(LedgerRejection) as e:
+        bridge(reply(409, {"code": "ERR_ROLE_NOT_ALLOWED", "message": "no"})).submit_tx(MFR, "RegisterProduct", [])
+    assert e.value.code == "ERR_ROLE_NOT_ALLOWED"
+
+
+def test_submit_tx_posts_the_arguments_as_the_callers_role():
+    seen = {}
+
+    def handler(request):
+        seen.update(path=request.url.path, org=request.headers["x-fabric-org"], body=json.loads(request.content))
+        return httpx.Response(200, json={"result": {"ok": True}})
+
+    out = bridge(handler).submit_tx(MFR, "RegisterProduct", ["r", "P1", "n", "s", "f", ""])
+    assert out == {"ok": True}
+    assert seen == {"path": "/v1/tx/RegisterProduct", "org": "manufacturer", "body": {"args": ["r", "P1", "n", "s", "f", ""]}}
+
+
+def test_listings_use_the_callers_identity():
+    paths = []
+
+    def handler(request):
+        paths.append((request.url.path, request.headers["x-fabric-org"]))
+        return httpx.Response(200, json={"result": [{"batchId": "B1"}]})
+
+    b = bridge(handler)
+    assert b.list_holdings(MFR) == [{"batchId": "B1"}]
+    assert b.list_incoming(Identity("WholesalerMSP", "wholesaler")) == [{"batchId": "B1"}]
+    assert paths == [("/v1/holdings", "manufacturer"), ("/v1/incoming", "wholesaler")]
+
+
+def test_submit_tx_maps_chaincode_rejections():
+    with pytest.raises(LedgerRejection) as e:
+        bridge(reply(409, {"code": "ERR_ROLE_NOT_ALLOWED", "message": "no"})).submit_tx(MFR, "RegisterProduct", [])
+    assert e.value.code == "ERR_ROLE_NOT_ALLOWED"
+
+
+def test_get_history_uses_the_callers_identity():
+    seen = {}
+
+    def handler(request):
+        seen.update(path=request.url.path, org=request.headers["x-fabric-org"])
+        return httpx.Response(200, json={"result": {"batchHistory": [], "transfers": []}})
+
+    assert bridge(handler).get_history(Identity("PharmacyMSP", "pharmacy"), "B1") == {"batchHistory": [], "transfers": []}
+    assert seen == {"path": "/v1/batches/B1/history", "org": "pharmacy"}
+
+
+def test_submit_tx_posts_the_arguments_as_the_callers_role():
+    seen = {}
+
+    def handler(request):
+        seen.update(path=request.url.path, org=request.headers["x-fabric-org"], body=json.loads(request.content))
+        return httpx.Response(200, json={"result": {"ok": True}})
+
+    out = bridge(handler).submit_tx(MFR, "RegisterProduct", ["r", "P1", "n", "s", "f", ""])
+    assert out == {"ok": True}
+    assert seen == {"path": "/v1/tx/RegisterProduct", "org": "manufacturer", "body": {"args": ["r", "P1", "n", "s", "f", ""]}}
+
+
+def test_listings_use_the_callers_identity():
+    paths = []
+
+    def handler(request):
+        paths.append((request.url.path, request.headers["x-fabric-org"]))
+        return httpx.Response(200, json={"result": [{"batchId": "B1"}]})
+
+    b = bridge(handler)
+    assert b.list_holdings(MFR) == [{"batchId": "B1"}]
+    assert b.list_incoming(Identity("WholesalerMSP", "wholesaler")) == [{"batchId": "B1"}]
+    assert paths == [("/v1/holdings", "manufacturer"), ("/v1/incoming", "wholesaler")]
+
+
+def test_submit_tx_maps_chaincode_rejections():
+    with pytest.raises(LedgerRejection) as e:
+        bridge(reply(409, {"code": "ERR_ROLE_NOT_ALLOWED", "message": "no"})).submit_tx(MFR, "RegisterProduct", [])
+    assert e.value.code == "ERR_ROLE_NOT_ALLOWED"

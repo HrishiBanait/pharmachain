@@ -50,3 +50,26 @@ class HttpBridge:
         count, so a retry is idempotent (the ledger answers ERR_DUPLICATE_REQUEST or ERR_STALE_SCAN, both meaning 'already recorded')."""
         args = [f"dup-{serial_hash[:20]}-{scan_count}", batch_id, serial_hash, str(scan_count), first_scan_ts]
         return self._call("POST", "/v1/tx/FlagDuplicateScan", self._read_org, json={"args": args})
+
+    def submit_tx(self, caller, function: str, args: list) -> dict:
+        """Submits any allow-listed state-changing chaincode function as the caller's organization."""
+        return self._call("POST", f"/v1/tx/{function}", caller.role, json={"args": [str(a) for a in args]})
+
+    def list_holdings(self, caller) -> list:
+        return self._call("GET", "/v1/holdings", caller.role)
+
+    def list_incoming(self, caller) -> list:
+        return self._call("GET", "/v1/incoming", caller.role)
+
+    def get_history(self, caller, batch_id: str) -> dict:
+        return self._call("GET", f"/v1/batches/{batch_id}/history", caller.role)
+
+    def submit_tx(self, caller, function: str, args: list) -> dict:
+        """Submits any allow-listed state-changing chaincode function as the caller's organization."""
+        return self._call("POST", f"/v1/tx/{function}", caller.role, json={"args": [str(a) for a in args]})
+
+    def list_holdings(self, caller) -> list:
+        return self._call("GET", "/v1/holdings", caller.role)
+
+    def list_incoming(self, caller) -> list:
+        return self._call("GET", "/v1/incoming", caller.role)

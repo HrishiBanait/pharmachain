@@ -8,6 +8,8 @@ class FakeBridge:
     def __init__(self):
         self.batches, self.holdings, self.requests, self.transfers = {}, {}, set(), {}
         self.flags, self.flag_error = [], None
+        self.tx_calls, self.tx_error = [], None
+        self.history_error = None
         self.calls = 0
 
     def add_batch(self, batch_id, mfr, initial_qty, expiry="2027-12-31"):
@@ -29,6 +31,28 @@ class FakeBridge:
             raise self.flag_error
         self.flags.append({"batch_id": batch_id, "serial_hash": serial_hash, "scan_count": scan_count, "first_scan_ts": first_scan_ts})
         return {"ok": True}
+
+    def submit_tx(self, caller, function, args):
+        self.tx_calls.append((caller, function, list(args)))
+        if self.tx_error is not None:
+            raise self.tx_error
+        return {"ok": True, "function": function}
+
+    def get_history(self, caller, batch_id):
+        if self.history_error is not None:
+            raise self.history_error
+        if batch_id not in self.batches:
+            raise LedgerRejection("ERR_NOT_FOUND", f"batch {batch_id} is not registered")
+        return {"batchHistory": [{"txId": "tx1", "timestamp": "2026-12-01T10:00:00Z", "isDelete": False,
+                                  "value": {"status": "ACTIVE", "initialQty": self.batches[batch_id]["initialQty"]}}],
+                "transfers": [t for t in self.transfers.values() if t["batchId"] == batch_id]}
+
+    def list_holdings(self, caller):
+        return [{"batchId": b, "org": o, "availableQty": q, "inTransitOutQty": 0, "damagedQty": 0, "disputedQty": 0,
+                 "receivedTotal": 0, "returnedOutTotal": 0} for (b, o), q in sorted(self.holdings.items()) if o == caller.org]
+
+    def list_incoming(self, caller):
+        return [t for t in self.transfers.values() if t["toOrg"] == caller.org and t["status"] == "PENDING"]
 
     def transfer_custody(self, caller: Identity, request_id, t):
         self.calls += 1

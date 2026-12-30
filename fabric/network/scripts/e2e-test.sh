@@ -76,6 +76,20 @@ expect_err "flag for an unknown batch is refused" ERR_NOT_FOUND inv auditor "$(A
 expect_ok "verification after flagging" cc_query pharmacy "$(A VerifyIdentifier $B)"
 has "verification counts one flagged serial" '"flaggedSerials":1'
 
+echo "=== listings behind the dashboards"
+expect_ok "wholesaler lists its holdings" cc_query wholesaler '{"function":"ListHoldings","Args":[]}'
+has "the wholesaler's holdings include the batch" "$B"
+expect_ok "wholesaler lists incoming shipments" cc_query wholesaler '{"function":"ListIncoming","Args":[]}'
+has "the 20-unit shipment is still pending" "T3-$RUN"
+expect_err "auditors have no stock to list" ERR_ROLE_NOT_ALLOWED cc_query auditor '{"function":"ListHoldings","Args":[]}'
+
+echo "=== listings behind the dashboards"
+expect_ok "wholesaler lists its holdings" cc_query wholesaler '{"function":"ListHoldings","Args":[]}'
+has "the wholesaler's holdings include the batch" "$B"
+expect_ok "wholesaler lists incoming shipments" cc_query wholesaler '{"function":"ListIncoming","Args":[]}'
+has "the 20-unit shipment is still pending" "T3-$RUN"
+expect_err "auditors have no stock to list" ERR_ROLE_NOT_ALLOWED cc_query auditor '{"function":"ListHoldings","Args":[]}'
+
 echo "=== conservation on the live ledger"
 expect_ok "read custody" cc_query auditor "$(A VerifyIdentifier $B)"
 total="$(jq '[.custody[] | .availableQty + .inTransitOutQty + .damagedQty + .disputedQty] | add' <<<"$OUT" 2>/dev/null || echo bad)"

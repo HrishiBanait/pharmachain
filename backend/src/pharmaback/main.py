@@ -30,6 +30,8 @@ from .auth import JwtAuth, LoginLimiter, auth_router
 from .db import metadata, transfer_log
 from .features import OnlineFeatureState
 from .http_bridge import HttpBridge
+from .admin import admin_router
+from .operations import operations_router
 from .serials import SerialService, serial_router
 from .service import Deps
 
@@ -44,6 +46,9 @@ class StaticDirectory:
 
     def role_of(self, org: str):
         return self.roles.get(org)
+
+    def all(self) -> dict:
+        return dict(self.roles)
 
 
 def make_engine(url: str):
@@ -114,4 +119,6 @@ def create(env=None, scorer=None):
         svc = SerialService(engine, pepper, env.get("PHARMACHAIN_PUBLIC_URL", "http://127.0.0.1:8000"))
         app.include_router(serial_router(svc, deps.bridge, auth))
     app.include_router(document_router(deps.bridge))
+    app.include_router(operations_router(deps.bridge, auth))
+    app.include_router(admin_router(engine, directory, deps.bridge, auth))
     return app

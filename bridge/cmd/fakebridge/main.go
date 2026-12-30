@@ -34,6 +34,12 @@ func rejected(code, msg string) error {
 }
 
 func (s *scripted) Evaluate(_ context.Context, id api.Identity, fn string, args []string) ([]byte, error) {
+	if len(args) == 0 { // list calls
+		return []byte("[]"), nil
+	}
+	if len(args) == 0 { // list calls
+		return []byte("[]"), nil
+	}
 	if args[0] == "NOPE" {
 		return nil, rejected("ERR_NOT_FOUND", "batch NOPE is not registered")
 	}
