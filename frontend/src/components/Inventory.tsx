@@ -5,7 +5,7 @@ export default function Inventory({ items }: { items: Holding[] | null }) {
   if (items === null) return <p>Loading stock…</p>
   if (items.length === 0) return <p>No stock on record for your organization.</p>
   return (
-    <table>
+    <div className="table-wrap"><table>
       <thead>
         <tr><th>Batch</th><th>Medicine</th><th>Available</th><th>In transit</th><th>Damaged</th><th>Disputed</th><th>Status</th></tr>
       </thead>
@@ -22,6 +22,6 @@ export default function Inventory({ items }: { items: Holding[] | null }) {
           </tr>
         ))}
       </tbody>
-    </table>
+    </table></div>
   )
 }

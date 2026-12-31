@@ -22,7 +22,7 @@ export default function Home() {
     <>
       <h1>Verify a medicine batch</h1>
       <p>Enter a batch id, or scan the QR code on a pack to check that single pack.</p>
-      <form onSubmit={submit}>
+      <form onSubmit={submit} className="card narrow">
         <label htmlFor="batch">Batch ID</label>
         <input id="batch" value={batch} onChange={(e) => setBatch(e.target.value)} />
         <p><button type="submit">Verify batch</button></p>

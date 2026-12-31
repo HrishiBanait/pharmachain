@@ -30,7 +30,7 @@ export default function Login() {
   }
 
   return (
-    <form onSubmit={submit}>
+    <form onSubmit={submit} className="card narrow">
       <h1>Sign in</h1>
       <label htmlFor="username">Username</label>
       <input id="username" autoComplete="username" value={username} onChange={(e) => setUsername(e.target.value)} />
