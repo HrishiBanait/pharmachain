@@ -47,7 +47,12 @@ def resolve(key: str, spec: str | None, ml, values, root: Path) -> str:
             raise Pending(f"{key}: metrics file not available")
         v = lookup(ml, rest)
     elif ns == "v":
-        entry = lookup(values or {}, rest)
+        try:
+            entry = lookup(values or {}, rest)
+        except Pending as e:
+            detail = str(e).split(": ", 1)[-1]
+            raise Pending(f"{key}: {detail}") from e
+
         if not isinstance(entry, dict) or "value" not in entry:
             raise Pending(f"{key}: not a value entry")
         src = str(entry.get("source", "")).split("#")[0]
@@ -58,6 +63,7 @@ def resolve(key: str, spec: str | None, ml, values, root: Path) -> str:
         v = entry["value"]
     else:
         raise Pending(f"{key}: unknown namespace {ns!r} (use ml. or v.)")
+
     if isinstance(v, (dict, list)):
         raise Pending(f"{key}: refers to a structure, not a single value")
     if spec:

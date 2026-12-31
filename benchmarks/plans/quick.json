@@ -1,0 +1,4 @@
+{"name": "quick", "warmup_fraction": 0.05, "min_warmup": 10, "seed": 1, "cells": [
+  {"workload": "uniform", "n_tx": 100, "concurrency": [1, 4], "reps": 2, "n_batches": 8, "max_seconds": 120},
+  {"workload": "verify", "n_tx": 100, "concurrency": [4], "reps": 1, "n_batches": 8, "max_seconds": 60}
+]}
