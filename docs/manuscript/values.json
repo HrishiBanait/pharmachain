@@ -1,0 +1,11 @@
+{
+  "data": {
+    "train_rows":  {"value": "11,097", "source": "ml/data/generated/dataset_meta.json"},
+    "train_pos":   {"value": "516",    "source": "ml/data/generated/dataset_meta.json"},
+    "val_rows":    {"value": "3,623",  "source": "ml/data/generated/dataset_meta.json"},
+    "test_rows":   {"value": "3,754",  "source": "ml/data/generated/dataset_meta.json"},
+    "test_pos":    {"value": "195",    "source": "ml/data/generated/dataset_meta.json"},
+    "stress_rows": {"value": "20,895", "source": "ml/data/generated/dataset_meta.json"},
+    "stress_pos":  {"value": "2,821",  "source": "ml/data/generated/dataset_meta.json"}
+  }
+}

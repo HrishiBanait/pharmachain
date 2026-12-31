@@ -91,3 +91,27 @@ func TestCheckFilesNamesTheMissingPath(t *testing.T) {
 		t.Fatalf("all files exist now: %v", err)
 	}
 }
+
+func TestPeerHostTemplate(t *testing.T) {
+    m := map[string]string{"FABRIC_PEER_HOST_TEMPLATE": "peer0.{org}.{domain}", "FABRIC_PEER_HOST": "ignored.example"}
+    for k, v := range good {
+        m[k] = v
+    }
+    c, err := Load(env(m))
+    if err != nil {
+        t.Fatal(err)
+    }
+    if c.Orgs[0].PeerEndpoint != "peer0.manufacturer.pharmachain.example:7051" || c.Orgs[1].PeerEndpoint != "peer0.wholesaler.pharmachain.example:8051" {
+        t.Fatalf("template not applied: %+v", c.Orgs[:2])
+    }
+    m["FABRIC_DOMAIN"] = "x.test"
+    c, _ = Load(env(m))
+    if c.Orgs[4].PeerEndpoint != "peer0.auditor.x.test:11051" {
+        t.Fatalf("domain not substituted: %s", c.Orgs[4].PeerEndpoint)
+    }
+    for _, o := range c.Orgs { // the TLS server name must match the host the bridge dials
+        if !strings.HasPrefix(o.PeerEndpoint, o.PeerName+":") {
+            t.Errorf("%s: endpoint %s does not start with the TLS name %s", o.Key, o.PeerEndpoint, o.PeerName)
+        }
+    }
+}

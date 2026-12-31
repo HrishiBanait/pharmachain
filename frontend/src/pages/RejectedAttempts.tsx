@@ -28,14 +28,14 @@ function Log() {
           <p role="alert" className="bad">The audit chain failed verification: {data.chain_reason}</p>
         ))}
       {data && (
-        <div className="table-wrap"><table>
+        <div className="table-wrap"><div className="table-wrap"><table>
           <thead><tr><th>#</th><th>Time</th><th>Organization</th><th>Action</th><th>Reason</th><th>Detail</th></tr></thead>
           <tbody>
             {data.rows.map((r) => (
               <tr key={r.seq}><td>{r.seq}</td><td>{r.ts}</td><td>{r.actor_org}</td><td>{r.action}</td><td>{r.reason_code}</td><td>{r.detail}</td></tr>
             ))}
           </tbody>
-        </table></div>
+        </table></div></div>
       )}
     </>
   )

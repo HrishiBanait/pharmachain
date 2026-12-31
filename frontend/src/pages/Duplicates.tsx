@@ -38,14 +38,14 @@ function List() {
       {status && <p role="status" className="ok">{status}</p>}
       {rows?.length === 0 && <p>No duplicate scans.</p>}
       {rows && rows.length > 0 && (
-        <div className="table-wrap"><table>
+        <div className="table-wrap"><div className="table-wrap"><table>
           <thead><tr><th>Pack</th><th>Batch</th><th>Scans</th><th>First scan</th><th>Last scan</th><th>On ledger</th></tr></thead>
           <tbody>
             {rows.map((r) => (
               <tr key={r.serial_ref}><td>{r.serial_ref}</td><td>{r.batch_id}</td><td>{r.scan_count}</td><td>{r.first_scan_ts}</td><td>{r.last_scan_ts}</td><td>{r.recorded_on_chain}</td></tr>
             ))}
           </tbody>
-        </table></div>
+        </table></div></div>
       )}
     </>
   )

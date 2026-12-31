@@ -59,6 +59,13 @@ func Load(getenv func(string) string) (Config, error) {
 		return c, errors.New("FABRIC_NETWORK_DIR must point at fabric/network (the directory containing organizations/)")
 	}
 	domain, host := def("FABRIC_DOMAIN", "pharmachain.example"), def("FABRIC_PEER_HOST", "localhost")
+	template := getenv("FABRIC_PEER_HOST_TEMPLATE") // for example peer0.{org}.{domain} inside the Docker network
+	peerHost := func(org string) string {
+		if template == "" {
+			return host
+		}
+		return strings.NewReplacer("{org}", org, "{domain}", domain).Replace(template)
+	}
 	ports := map[string]string{}
 	for k, v := range defaultPorts {
 		ports[k] = v
@@ -80,7 +87,7 @@ func Load(getenv func(string) string) (Config, error) {
 		base := filepath.Join(dir, "organizations", "peerOrganizations", dom)
 		user := filepath.Join(base, "users", "appuser@"+dom, "msp")
 		c.Orgs = append(c.Orgs, Org{
-			Key: k, MSPID: strings.ToUpper(k[:1]) + k[1:] + "MSP", PeerEndpoint: host + ":" + ports[k], PeerName: "peer0." + dom,
+			Key: k, MSPID: strings.ToUpper(k[:1]) + k[1:] + "MSP", PeerEndpoint: peerHost(k) + ":" + ports[k], PeerName: "peer0." + dom,
 			TLSCAPath:    filepath.Join(base, "peers", "peer0."+dom, "tls", "ca.crt"),
 			UserCertPath: filepath.Join(user, "signcerts", "cert.pem"), UserKeyDir: filepath.Join(user, "keystore"),
 		})

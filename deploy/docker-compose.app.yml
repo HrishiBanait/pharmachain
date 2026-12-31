@@ -1,0 +1,115 @@
+# Application tier. The Fabric network (CAs, orderer, peers, chaincode) must already be running: it provides the external network below.
+#   docker compose -f deploy/docker-compose.app.yml --env-file deploy/.env up -d --build
+name: pharmachain-app
+
+x-backend-build: &backend-build
+  context: ..
+  dockerfile: deploy/docker/backend.Dockerfile
+
+x-backend-db: &backend-db
+  DATABASE_URL: postgresql+psycopg://pharmachain:${PG_PASSWORD:?set PG_PASSWORD in deploy/.env}@postgres:5432/pharmachain
+
+services:
+  postgres:
+    image: postgres:16
+    environment:
+      POSTGRES_USER: pharmachain
+      POSTGRES_PASSWORD: ${PG_PASSWORD:?set PG_PASSWORD in deploy/.env}
+      POSTGRES_DB: pharmachain
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U pharmachain -d pharmachain"]
+      interval: 3s
+      timeout: 3s
+      retries: 20
+    networks: [app]
+    restart: unless-stopped
+
+  migrate:
+    build: *backend-build
+    image: pharmachain/backend:local
+    command: ["alembic", "upgrade", "head"]
+    environment: *backend-db
+    depends_on:
+      postgres:
+        condition: service_healthy
+    networks: [app]
+    restart: "no"
+
+  bridge:
+    build:
+      context: ..
+      dockerfile: deploy/docker/bridge.Dockerfile
+      args:
+        GO_VERSION: ${GO_VERSION:-1.25}
+    image: pharmachain/bridge:local
+    # The mounted keys belong to the host user that enrolled the identities, so the container runs as that user.
+    user: "${BRIDGE_UID:-1000}:${BRIDGE_GID:-1000}"
+    environment:
+      BRIDGE_TOKEN: ${BRIDGE_TOKEN:?set BRIDGE_TOKEN in deploy/.env}
+      BRIDGE_ADDR: 0.0.0.0:8088
+      FABRIC_NETWORK_DIR: /fabric
+      FABRIC_PEER_HOST_TEMPLATE: "peer0.{org}.{domain}"
+    volumes:
+      - ../fabric/network/organizations/peerOrganizations:/fabric/organizations/peerOrganizations:ro
+    networks: [app, fabric]
+    restart: unless-stopped
+
+  backend:
+    build: *backend-build
+    image: pharmachain/backend:local
+    environment:
+      <<: *backend-db
+      BRIDGE_URL: http://bridge:8088
+      BRIDGE_TOKEN: ${BRIDGE_TOKEN:?set BRIDGE_TOKEN in deploy/.env}
+      PHARMACHAIN_JWT_SECRET: ${PHARMACHAIN_JWT_SECRET:?set PHARMACHAIN_JWT_SECRET in deploy/.env}
+      PHARMACHAIN_SERIAL_PEPPER: ${PHARMACHAIN_SERIAL_PEPPER:?set PHARMACHAIN_SERIAL_PEPPER in deploy/.env}
+      PHARMACHAIN_PUBLIC_URL: ${PHARMACHAIN_PUBLIC_URL:?set PHARMACHAIN_PUBLIC_URL in deploy/.env}
+      MODEL_DIR: /models
+    volumes:
+      - ../ml/reports/models:/models:ro
+    depends_on:
+      postgres:
+        condition: service_healthy
+      migrate:
+        condition: service_completed_successfully
+      bridge:
+        condition: service_started
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request,sys; sys.exit(0 if urllib.request.urlopen('http://127.0.0.1:8000/health', timeout=4).status == 200 else 1)"]
+      interval: 15s
+      timeout: 5s
+      start_period: 40s
+      retries: 5
+    networks: [app]
+    restart: unless-stopped
+
+  frontend:
+    build:
+      context: ..
+      dockerfile: deploy/docker/frontend.Dockerfile
+      args:
+        NGINX_CONF: ${NGINX_CONF:-nginx.conf}
+    image: pharmachain/frontend:local
+    ports:
+      - "${PUBLIC_BIND:-127.0.0.1}:${PUBLIC_PORT:-8080}:8080"
+    depends_on:
+      backend:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD-SHELL", "wget -qO- http://127.0.0.1:8080/ > /dev/null"]
+      interval: 15s
+      timeout: 5s
+      retries: 5
+    networks: [app]
+    restart: unless-stopped
+
+networks:
+  app: {}
+  fabric:
+    name: pharmachain_net
+    external: true
+
+volumes:
+  pgdata: {}

@@ -1,0 +1,17 @@
+.git
+**/node_modules
+**/__pycache__
+**/.pytest_cache
+**/.venv
+frontend/dist
+fabric/network/organizations
+fabric/network/generated
+fabric/network/docker
+fabric/chaincode/**/vendor
+docs/evidence
+benchmarks/results
+ml/reports
+ml/data/generated/*.csv
+backend/*.db
+deploy/.env
+deploy/certs

@@ -80,7 +80,7 @@ function AdminPage() {
       <h2>Users</h2>
       {users === null && !error && <p>Loading…</p>}
       {users && (
-        <div className="table-wrap"><table>
+        <div className="table-wrap"><div className="table-wrap"><table>
           <thead><tr><th>Username</th><th>Organization</th><th>Role</th><th>Status</th><th><span className="sr">Actions</span></th></tr></thead>
           <tbody>
             {users.map((u) => (
@@ -94,7 +94,7 @@ function AdminPage() {
               </tr>
             ))}
           </tbody>
-        </table></div>
+        </table></div></div>
       )}
 
       <form onSubmit={createUser} className="card">

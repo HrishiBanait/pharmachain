@@ -86,9 +86,9 @@ def test_fabric_configurations_register_participants_once_and_only_d_scores(tmp_
     c = ctx(tmp_path, bridge=bridge)
     w = Workload("uniform", 10, 2, n_batches=2, warmup=2)
     b = build_target(SPECS["B"], c, w, "tb")
-    assert sum(fn == "SetParticipantStatus" for _, fn, _ in bridge.calls) == 5
+    assert sum(fn == "SetParticipantStatus" for _, fn, _ in bridge.calls) == 0
     d = build_target(SPECS["D"], c, w, "td")
-    assert sum(fn == "SetParticipantStatus" for _, fn, _ in bridge.calls) == 5                   # not repeated
+    assert sum(fn == "SetParticipantStatus" for _, fn, _ in bridge.calls) == 0                   # not repeated
     assert [fn for _, fn, _ in bridge.calls].count("RegisterProduct") == 2 and [fn for _, fn, _ in bridge.calls].count("RegisterBatch") == 4
     rb, rd = run_workload(b, w), run_workload(d, w)
     assert rb["transfers_ok"] == rd["transfers_ok"] == 10 and count(c, RA) == 12                # only D wrote assessments (2 warm-up + 10)

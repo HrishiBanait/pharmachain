@@ -1,0 +1,12 @@
+# TLS termination in the web server. Put fullchain.pem and privkey.pem in deploy/certs/ and set NGINX_CONF=nginx-tls.conf, PUBLIC_PORT=80,
+# and a PHARMACHAIN_PUBLIC_URL starting with https://. Use together with the base file:
+#   docker compose -f deploy/docker-compose.app.yml -f deploy/docker-compose.tls.yml --env-file deploy/.env up -d --build
+services:
+  frontend:
+    build:
+      args:
+        NGINX_CONF: nginx-tls.conf
+    ports:
+      - "${PUBLIC_BIND:-127.0.0.1}:443:8443"
+    volumes:
+      - ./certs:/certs:ro
